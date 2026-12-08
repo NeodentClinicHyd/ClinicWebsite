@@ -54,7 +54,7 @@ export function AboutFounder() {
                   <dd className={shared.strong}>BDS · MDS (Chennai) · FCIP</dd>
                 </div>
                 <div className={shared.fact}>
-                  <dt>Specialism</dt>
+                  <dt>Specialization</dt>
                   <dd>Prosthodontics and implantology</dd>
                 </div>
                 <div className={shared.fact}>
