@@ -1,7 +1,8 @@
 "use client";
 
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Phone, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/hero/Hero";
@@ -15,9 +16,7 @@ import { WhatToExpect } from "@/components/sections/WhatToExpect";
 import { SpacesDesignedAroundCare } from "@/components/sections/SpacesDesignedAroundCare";
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { LeadCapture } from "@/components/ui/LeadCapture";
-import { AppButton } from "@/components/ui/AppButton";
 import {
-  ctaTelPhone,
   LEAD_CAPTURE_SESSION_KEY,
 } from "@/lib/site-data";
 
@@ -131,9 +130,7 @@ export function Home() {
         aria-hidden={heroCallVisible || undefined}
         inert={heroCallVisible}
       >
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
       {leadCaptureOpen && (
         <LeadCapture onClose={() => setLeadCaptureOpen(false)} />

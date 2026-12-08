@@ -47,7 +47,7 @@ export function CookieConsentBanner({
     const reposition = () => {
       const mobileBar = document.querySelector<HTMLElement>(".mobile-bar");
       const clearance =
-        mobileBar && mobileBar.offsetParent !== null
+        mobileBar && getComputedStyle(mobileBar).display !== "none"
           ? mobileBar.offsetHeight
           : 0;
       wrapper.style.bottom = `${baseOffset + clearance}px`;

@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/dental-implants/PageHeader";
 import { ResultsCases } from "@/components/pages/dental-implants/ResultsCases";
 import { WhatIsAnImplant } from "@/components/pages/dental-implants/WhatIsAnImplant";
@@ -17,7 +16,6 @@ import { RelatedSection } from "@/components/pages/dental-implants/RelatedSectio
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { SHOW_IMPLANT_CASE_IMAGES } from "@/lib/dental-implants-page";
-import { ctaTelPhone } from "@/lib/site-data";
 
 /* Client chrome for /treatments/dental-implants, same composition as
    TreatmentsClientChrome: fixed Navbar, page sections, global Footer and
@@ -45,9 +43,7 @@ export function DentalImplantsClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

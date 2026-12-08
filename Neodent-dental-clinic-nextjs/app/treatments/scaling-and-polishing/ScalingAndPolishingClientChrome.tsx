@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/scaling-and-polishing/PageHeader";
 import { ResultsCases } from "@/components/pages/scaling-and-polishing/ResultsCases";
 import { Overview } from "@/components/pages/scaling-and-polishing/Overview";
@@ -19,7 +18,6 @@ import { ClinicLocations } from "@/components/pages/scaling-and-polishing/Clinic
 import { RelatedSection } from "@/components/pages/scaling-and-polishing/RelatedSection";
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { SHOW_SCALING_CASE_IMAGES } from "@/lib/scaling-and-polishing-page";
-import { ctaTelPhone } from "@/lib/site-data";
 import page from "@/components/pages/scaling-and-polishing/ScalingAndPolishing.module.css";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { RctDefs } from "@/components/treatment/illustrations/RctDefs";
@@ -68,9 +66,7 @@ export function ScalingAndPolishingClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

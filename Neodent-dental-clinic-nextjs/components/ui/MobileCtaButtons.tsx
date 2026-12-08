@@ -1,0 +1,30 @@
+﻿import { Phone } from "lucide-react";
+import { ctaTelPhone, whatsappUrl } from "@/lib/site-data";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+
+/* The two buttons inside the fixed mobile bar (.mobile-bar in
+   app/globals.css): Call on the left, WhatsApp on the right. The bar
+   wrapper stays in each page, so per-page behaviour (the home page's
+   data-hidden, the treatments hub's ref) is unchanged. */
+export function MobileCtaButtons() {
+  return (
+    <>
+      <a
+        className="button button-primary"
+        href={ctaTelPhone}
+        data-testid="link-mobile-bar-call"
+      >
+        <Phone size={16} aria-hidden="true" /> Call
+      </a>
+      <a
+        className="button mobile-bar-whatsapp"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="link-mobile-bar-whatsapp"
+      >
+        <WhatsAppIcon size={18} /> WhatsApp
+      </a>
+    </>
+  );
+}
