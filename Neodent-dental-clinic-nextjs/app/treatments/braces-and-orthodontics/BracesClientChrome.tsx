@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/braces-and-orthodontics/PageHeader";
 import { ResultsCases } from "@/components/pages/braces-and-orthodontics/ResultsCases";
 import pageStyles from "@/components/pages/braces-and-orthodontics/BracesPage.module.css";
@@ -23,7 +22,6 @@ import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { BracesDefs } from "@/components/treatment/illustrations/BracesDefs";
 import { SHOW_BRACES_CASE_IMAGES } from "@/lib/braces-orthodontics-page";
-import { ctaTelPhone } from "@/lib/site-data";
 
 /* Client chrome for /treatments/braces-and-orthodontics, the same
    composition as RootCanalClientChrome: fixed Navbar, page sections, global
@@ -63,9 +61,7 @@ export function BracesClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

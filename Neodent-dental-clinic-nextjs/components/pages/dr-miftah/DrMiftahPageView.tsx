@@ -1,8 +1,6 @@
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
-import { ctaTelPhone } from "@/lib/site-data";
 import { DrMiftahHeader } from "./DrMiftahHeader";
 import { DrMiftahProfile } from "./DrMiftahProfile";
 import styles from "./DrMiftahPage.module.css";
@@ -31,9 +29,7 @@ export function DrMiftahPageView() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

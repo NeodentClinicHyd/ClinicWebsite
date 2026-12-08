@@ -1,9 +1,7 @@
 "use client";
 
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { useEffect, useRef } from "react";
-import { ArrowRight, Phone } from "lucide-react";
-import { AppButton } from "@/components/ui/AppButton";
-import { ctaTelPhone } from "@/lib/site-data";
 
 /* Fixed mobile call bar (same markup as before). While the header's own
    call button is on screen the bar slides away, so two identical red
@@ -27,9 +25,7 @@ export function MobileCallBar() {
 
   return (
     <div ref={ref} className="mobile-bar">
-      <AppButton href={ctaTelPhone} variant="primary">
-        <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-      </AppButton>
+      <MobileCtaButtons />
     </div>
   );
 }

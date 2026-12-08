@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/smile-design/PageHeader";
 import pageStyles from "@/components/pages/smile-design/SmilePage.module.css";
 import { Overview } from "@/components/pages/smile-design/Overview";
@@ -19,7 +18,6 @@ import { Locations } from "@/components/pages/smile-design/Locations";
 import { Related } from "@/components/pages/smile-design/Related";
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { SHOW_SMILE_CASE_IMAGES } from "@/lib/smile-design-page";
-import { ctaTelPhone } from "@/lib/site-data";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { RctDefs } from "@/components/treatment/illustrations/RctDefs";
 import { CbuDefs } from "@/components/treatment/illustrations/CbuDefs";
@@ -68,9 +66,7 @@ export function SmileDesignClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/composite-build-up/PageHeader";
 import { ResultsCases } from "@/components/pages/composite-build-up/ResultsCases";
 import { WhatIs } from "@/components/pages/composite-build-up/WhatIs";
@@ -21,7 +20,6 @@ import { IllustrationDefs } from "@/components/treatment/illustrations/Illustrat
 import { RctDefs } from "@/components/treatment/illustrations/RctDefs";
 import { CbuDefs } from "@/components/treatment/illustrations/CbuDefs";
 import { SHOW_COMPOSITE_CASE_IMAGES } from "@/lib/composite-build-up-page";
-import { ctaTelPhone } from "@/lib/site-data";
 
 /* Client chrome for /treatments/composite-build-up: fixed Navbar, page
    sections, the shared consultation block, global Footer and the mobile call
@@ -60,9 +58,7 @@ export function CompositeBuildUpClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

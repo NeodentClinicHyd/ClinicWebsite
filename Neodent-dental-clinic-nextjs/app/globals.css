@@ -6940,6 +6940,17 @@ button {
 .mobile-bar {
   display: none;
 }
+.mobile-bar .mobile-bar-whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+.mobile-bar .mobile-bar-whatsapp:hover {
+  background: #1ebe5d;
+  transform: translateY(-1px);
+}
+.mobile-bar .mobile-bar-whatsapp:focus-visible {
+  outline-color: #fff;
+}
 
 /* Lead capture â€” scroll-triggered mid-funnel prompt */
 .lead-backdrop {
@@ -7960,7 +7971,8 @@ button {
     position: fixed;
     z-index: 50;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     bottom: 0;
     left: 0;
     right: 0;
@@ -7969,14 +7981,27 @@ button {
     box-shadow: 0 -8px 24px rgba(22, 28, 30, 0.15);
   }
   .mobile-bar .button {
-    min-height: 44px;
-    font-size: 12px;
+    min-height: 46px;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
-  /* Room for the fixed bar (9 + 44 + 9px plus the safe area). The
+  /* Room for the fixed bar (9 + 46 + 9px plus the safe area). The
      footer adds it to its own bottom padding (Footer.module.css), so
      the area under the footer is footer colour, not the cream body. */
   .site {
-    --mobile-bar-space: calc(62px + env(safe-area-inset-bottom));
+    --mobile-bar-space: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  /* Pages with the fixed bar get WhatsApp from the bar, so the floating
+     button is hidden there instead of sitting under it. Pages without
+     the bar (contact, about, clinics, privacy) keep the floating button. */
+  body:has(.mobile-bar) .floating-cta {
+    display: none;
   }
 
   /* Floating CTA remains a single-button contact utility on mobile */

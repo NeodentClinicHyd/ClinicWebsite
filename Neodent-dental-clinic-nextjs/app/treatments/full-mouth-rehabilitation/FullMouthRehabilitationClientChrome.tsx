@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/full-mouth-rehabilitation/PageHeader";
 import { ResultsCases } from "@/components/pages/full-mouth-rehabilitation/ResultsCases";
 import pageStyles from "@/components/pages/full-mouth-rehabilitation/FullMouthPage.module.css";
@@ -20,7 +19,6 @@ import { Related } from "@/components/pages/full-mouth-rehabilitation/Related";
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { SHOW_FMR_CASE_IMAGES } from "@/lib/full-mouth-rehabilitation-page";
-import { ctaTelPhone } from "@/lib/site-data";
 
 /* Client chrome for /treatments/full-mouth-rehabilitation, the same
    composition as DentalImplantsClientChrome: fixed Navbar, page sections,
@@ -56,9 +54,7 @@ export function FullMouthRehabilitationClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );

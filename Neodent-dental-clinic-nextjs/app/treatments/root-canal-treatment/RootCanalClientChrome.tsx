@@ -1,9 +1,8 @@
 "use client";
 
-import { ArrowRight, Phone } from "lucide-react";
+import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { AppButton } from "@/components/ui/AppButton";
 import { PageHeader } from "@/components/pages/root-canal-treatment/PageHeader";
 import { ResultsCases } from "@/components/pages/root-canal-treatment/ResultsCases";
 import { SingleSitting } from "@/components/pages/root-canal-treatment/SingleSitting";
@@ -22,7 +21,6 @@ import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { IllustrationDefs } from "@/components/treatment/illustrations/IllustrationDefs";
 import { RctDefs } from "@/components/treatment/illustrations/RctDefs";
 import { SHOW_RCT_CASE_MEDIA } from "@/lib/root-canal-treatment-page";
-import { ctaTelPhone } from "@/lib/site-data";
 import page from "@/components/pages/root-canal-treatment/RootCanal.module.css";
 
 /* Client chrome for /treatments/root-canal-treatment, the same composition as
@@ -63,9 +61,7 @@ export function RootCanalClientChrome() {
       </main>
       <Footer />
       <div className="mobile-bar">
-        <AppButton href={ctaTelPhone} variant="primary">
-          <Phone size={14} /> Call Neodent <ArrowRight size={14} />
-        </AppButton>
+        <MobileCtaButtons />
       </div>
     </div>
   );
