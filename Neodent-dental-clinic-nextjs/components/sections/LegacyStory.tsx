@@ -244,7 +244,7 @@ export function LegacyStory() {
                   <dd className={styles.quals}>{founder.qualifications}</dd>
                 </div>
                 <div className={styles.fact}>
-                  <dt>Specialism</dt>
+                  <dt>Specialization</dt>
                   <dd>{founder.specialisms.join(" · ")}</dd>
                 </div>
                 <div className={styles.fact}>

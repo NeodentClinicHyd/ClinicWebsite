@@ -15,6 +15,7 @@ import {
   nampallyHours,
   nampallyPhone,
   nampallyTelPhone,
+  consultationFee,
   phone,
   telPhone,
 } from "@/lib/site-data";
@@ -216,6 +217,11 @@ export function ContactNextStep() {
           <p className={`${styles.lede} section-lede section-lede--on-dark`}>
             Share a few details and our team will get back to you to arrange a visit. If you would rather
             talk now, call the clinic that suits you.
+          </p>
+
+          <p className={styles.fee}>
+            <span className={styles.feeLabel}>Consultation</span>
+            <span className={styles.feeValue}>{consultationFee}</span>
           </p>
 
           <ul className={styles.clinics} aria-label="Call a clinic">

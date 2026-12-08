@@ -55,7 +55,7 @@ export const clinicalTeam: readonly ClinicalTeamMember[] = [
     ],
     credentials: [
       { term: "Qualifications", value: founder.qualifications },
-      { term: "Specialism", value: "Prosthodontist & Implantologist" },
+      { term: "Specialization", value: "Prosthodontist & Implantologist" },
       { term: "Post", value: founder.academicPost },
     ],
     experienceYears: founder.experienceYears,
@@ -126,7 +126,7 @@ export const clinicalTeam: readonly ClinicalTeamMember[] = [
     detailLines: ["Prosthodontist & Implantologist", "BDS · MDS · FICOI (U.S.A.)"],
     credentials: [
       { term: "Qualifications", value: "BDS · MDS · FICOI (U.S.A.) · Gold Medalist" },
-      { term: "Specialism", value: "Prosthodontist & Implantologist" },
+      { term: "Specialization", value: "Prosthodontist & Implantologist" },
       {
         term: "Post",
         value: "Assistant Professor, Department of Prosthodontics, SB Patil Dental College & Hospital",

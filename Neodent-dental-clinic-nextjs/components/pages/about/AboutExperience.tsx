@@ -79,7 +79,7 @@ export function AboutExperience() {
               </div>
               <dl className={shared.facts}>
                 <div className={shared.fact}>
-                  <dt>Specialism</dt>
+                  <dt>Specialization</dt>
                   <dd className={shared.strong}>
                     Prosthodontist and Implantologist
                   </dd>

@@ -89,6 +89,11 @@ export const telPhone = "tel:+919030648393";
    ClinicalSettings, the /contact branch directory) and must not
    change alongside the CTA number. ------------------------------------------------------------------ */
 export const ctaPhone = "+91 9246348485";
+export const consultationFee = "Rs. 300 - Rs. 500";
+export const whatsappPhone = "+91 8143701230";
+export const whatsappMessage =
+  "Hello Neodent Dental Hospital, I would like to book a consultation. Please let me know the available appointment times.";
+export const whatsappUrl = `https://wa.me/918143701230?text=${encodeURIComponent(whatsappMessage)}`;
 export const ctaTelPhone = "tel:+919246348485";
 export const address =
   "10-3-14B/11/1, near Masjid-e-Azizia, Humayun Nagar, Royal Colony, Mehdipatnam, Hyderabad, Telangana 500006";

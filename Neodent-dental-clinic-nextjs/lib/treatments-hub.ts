@@ -144,7 +144,7 @@ export const DOCTORS = [
     alt: `${DR_SIRAJ}, Prosthodontist and Implantologist, founder and director of Neodent Dental Hospital`,
     rows: [
       { label: "Qualifications", value: "BDS · FCIP · MDS (Chennai)" },
-      { label: "Specialism", value: "Prosthodontist & Implantologist" },
+      { label: "Specialization", value: "Prosthodontist & Implantologist" },
       { label: "Experience", value: `${founder.experienceYears} years of clinical practice` },
       {
         label: "Approach",
@@ -164,7 +164,7 @@ export const DOCTORS = [
     alt: `${DR_MIFTAH}, Prosthodontist and Implantologist, assistant director of Neodent Dental Hospital`,
     rows: [
       { label: "Qualifications", value: "BDS · MDS · FICOI (U.S.A.)" },
-      { label: "Specialism", value: "Prosthodontist & Implantologist" },
+      { label: "Specialization", value: "Prosthodontist & Implantologist" },
       { label: "Recognition", value: "Gold Medallist" },
       {
         label: "Approach",
@@ -189,7 +189,7 @@ export const DMLS = {
   rows: [
     { label: "Clinician", value: DR_MIFTAH },
     { label: "Qualifications", value: "BDS · MDS · FICOI (U.S.A.)" },
-    { label: "Specialism", value: "Prosthodontist & Implantologist" },
+    { label: "Specialization", value: "Prosthodontist & Implantologist" },
   ],
 };
 

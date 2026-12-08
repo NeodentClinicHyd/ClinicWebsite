@@ -6881,11 +6881,16 @@ button {
     box-shadow 0.25s ease,
     transform 0.25s ease;
 }
-.floating-cta-call {
-  background: var(--ink);
+.floating-cta-whatsapp {
+  background: #25d366;
 }
-.floating-cta-call:hover {
-  background: var(--ink-deep);
+.floating-cta-whatsapp:hover {
+  background: #1ebe5b;
+}
+.floating-cta-whatsapp svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
 }
 .floating-cta-icon:active {
   transform: translateY(0) scale(0.97);
