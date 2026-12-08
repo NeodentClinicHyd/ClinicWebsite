@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { CASES } from "@/lib/braces-orthodontics-page";
 import { Lightbox, type LightboxPhoto } from "./Lightbox";
+import { CaseSeries } from "./CaseSeries";
 import { SectionHeader } from "./SectionHeader";
 import { SwipeRow } from "./SwipeRow";
 import styles from "./ResultsCases.module.css";
@@ -116,6 +117,8 @@ export function ResultsCases() {
             )}
           </div>
         </div>
+
+        <CaseSeries />
       </div>
 
       {openCase ? (

@@ -513,6 +513,58 @@ export const CASES = {
   privacyHref: "/privacy-policy",
 };
 
+/* Case series shown under the single case above: one before and one after
+   photograph for each of five intra-oral views of the same patient. Alt text
+   is neutral and makes no outcome claim. */
+const SERIES_DIR = "/assets/treatment/orthodontics_treatment-series";
+export type CaseSeriesView = {
+  id: "front" | "left" | "right" | "upper" | "lower";
+  name: string;
+  before: { src: string; width: number; height: number };
+  after: { src: string; width: number; height: number };
+};
+export const CASE_SERIES = {
+  kicker: "Case series",
+  title: "One smile,",
+  accent: "five angles.",
+  intro:
+    "The same patient photographed from the front, both sides, above and below, before and after orthodontic treatment.",
+  openLabel: "Open the case series",
+  closeLabel: "Close the case series",
+  views: [
+    {
+      id: "front",
+      name: "Front",
+      before: { src: `${SERIES_DIR}/front-before.jpeg`, width: 1280, height: 720 },
+      after: { src: `${SERIES_DIR}/front-after.jpeg`, width: 1280, height: 719 },
+    },
+    {
+      id: "left",
+      name: "Left side",
+      before: { src: `${SERIES_DIR}/left_side-before.jpeg`, width: 1225, height: 689 },
+      after: { src: `${SERIES_DIR}/left_side-after.jpeg`, width: 1280, height: 720 },
+    },
+    {
+      id: "right",
+      name: "Right side",
+      before: { src: `${SERIES_DIR}/right_side-before.jpeg`, width: 1280, height: 720 },
+      after: { src: `${SERIES_DIR}/right_side-after.jpeg`, width: 1280, height: 719 },
+    },
+    {
+      id: "upper",
+      name: "Upper",
+      before: { src: `${SERIES_DIR}/upper-before.jpeg`, width: 1280, height: 1023 },
+      after: { src: `${SERIES_DIR}/upper-after.jpeg`, width: 1280, height: 1024 },
+    },
+    {
+      id: "lower",
+      name: "Lower",
+      before: { src: `${SERIES_DIR}/bottom-before.jpeg`, width: 1182, height: 946 },
+      after: { src: `${SERIES_DIR}/bottom-after.jpeg`, width: 1200, height: 960 },
+    },
+  ] as CaseSeriesView[],
+};
+
 /* ---------------- 10. Questions to ask + doctor ---------------- */
 export const QUESTIONS = {
   sans: "Questions to",
