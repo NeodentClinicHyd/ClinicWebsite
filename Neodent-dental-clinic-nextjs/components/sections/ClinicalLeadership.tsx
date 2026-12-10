@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import styles from "./ClinicalLeadership.module.css";
 import { Reveal } from "@/components/motion/Reveal";
@@ -89,24 +90,42 @@ function Portrait({ member, frame }: { member: ClinicalTeamMember; frame: FrameS
   );
 }
 
-export function ClinicalLeadership() {
+type ClinicalLeadershipProps = {
+  /** Show only the two leadership cards (no "at work" band, no team row). */
+  leadersOnly?: boolean;
+  /** Heading override; defaults to the home headline. */
+  title?: ReactNode;
+  subtitle?: string;
+  lede?: string;
+};
+
+export function ClinicalLeadership({
+  leadersOnly = false,
+  title,
+  subtitle,
+  lede,
+}: ClinicalLeadershipProps = {}) {
   return (
     <section className={styles.section} data-tone={TONE} id="leadership" aria-labelledby="leadership-title">
       <div className={styles.container}>
         <Reveal as="header" className={styles.header}>
           <div className={styles.titleBlock}>
             <h2 id="leadership-title" className={styles.title}>
-              A steady hand.<br /><span>A human approach.</span>
+              {title ?? (
+                <>
+                  A steady hand.<br /><span>A human approach.</span>
+                </>
+              )}
             </h2>
             {/* Plain supporting line under the brand headline (rule R3). */}
             <p className={styles.subtitle}>
-              Dentists and specialists at Neodent Dental Hospital, Mehdipatnam
-              and Nampally, Hyderabad.
+              {subtitle ??
+                "Dentists and specialists at Neodent Dental Hospital, Mehdipatnam and Nampally, Hyderabad."}
             </p>
           </div>
           <p className={styles.lede}>
-            Seven doctors across our Mehdipatnam and Nampally clinics, led by
-            the specialists who plan and oversee your treatment.
+            {lede ??
+              "Seven doctors across our Mehdipatnam and Nampally clinics, led by the specialists who plan and oversee your treatment."}
           </p>
         </Reveal>
 
@@ -149,6 +168,8 @@ export function ClinicalLeadership() {
           ))}
         </Reveal>
 
+        {!leadersOnly && (
+        <>
         <Reveal as="aside" className={styles.atWork} aria-labelledby="miftah-at-work">
           <div className={styles.atWorkMedia}>
             <Image
@@ -257,6 +278,8 @@ export function ClinicalLeadership() {
             </li>
           ))}
         </Reveal>
+        </>
+        )}
       </div>
     </section>
   );

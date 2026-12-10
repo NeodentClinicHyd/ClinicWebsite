@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
   type RefObject,
 } from "react";
 import Image from "next/image";
@@ -240,8 +241,19 @@ function PanelContent({
   );
 }
 
-export function Expertise() {
-  const [activeIndex, setActiveIndex] = useState(0);
+type ExpertiseProps = {
+  /** Card selected on first render (default 0, composite build-up). */
+  initialIndex?: number;
+  /** Replaces the home intro paragraph and its "Read more" layer. */
+  intro?: ReactNode;
+  /** Heading override: plain lead, then the red serif accent. */
+  title?: { lead: string; accent: string };
+};
+
+export function Expertise({ initialIndex = 0, intro, title }: ExpertiseProps = {}) {
+  const [activeIndex, setActiveIndex] = useState(
+    initialIndex >= 0 && initialIndex < treatments.length ? initialIndex : 0,
+  );
   const [comparisonPosition, setComparisonPosition] = useState(50);
   const [videoPlaying, setVideoPlaying] = useState(false);
   // The previous panel, kept on screen while it fades out (crossfade).
@@ -256,6 +268,19 @@ export function Expertise() {
   const active = treatments[activeIndex];
 
   useEffect(() => () => window.clearTimeout(leaveTimerRef.current), []);
+
+  // When a page opens on a later card, bring it into view inside the
+  // phone swipe row (horizontal scroll of the row only, never the page).
+  useEffect(() => {
+    if (initialIndex <= 0) return;
+    const node = tabRefs.current[activeIndex];
+    const row = node?.closest<HTMLElement>(".treatment-atlas-tablist");
+    if (!node || !row || row.scrollWidth <= row.clientWidth) return;
+    const offset = node.getBoundingClientRect().left - row.getBoundingClientRect().left;
+    row.scrollLeft += offset - (row.clientWidth - node.offsetWidth) / 2;
+    // Mount only: later selections scroll through focusTab/revealPanel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Selecting a treatment resets the comparison + any playing film, and
   // crossfades from the previous panel.
@@ -390,9 +415,21 @@ export function Expertise() {
       <div className="container treatment-atlas-shell">
         <header className="treatment-atlas-header">
           <h2 id="treatment-atlas-title">
-            What can we <span className="serif">help you with?</span>
+            {title ? (
+              <>
+                {title.lead} <span className="serif">{title.accent}</span>
+              </>
+            ) : (
+              <>
+                What can we <span className="serif">help you with?</span>
+              </>
+            )}
           </h2>
           <div className="treatment-atlas-intro">
+            {intro ? (
+              <p className="section-lede section-lede--on-dark">{intro}</p>
+            ) : (
+            <>
             <p className="section-lede section-lede--on-dark">
               Whether you need a missing tooth replaced, a worn tooth restored
               or a smile rebuilt, care begins with understanding your concern
@@ -420,6 +457,8 @@ export function Expertise() {
                 </p>
               </div>
             </details>
+            </>
+            )}
           </div>
         </header>
 

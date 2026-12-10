@@ -5,6 +5,7 @@ import { ArrowRight, Facebook, Instagram } from "lucide-react";
 import { BrandLockup } from "@/components/layout/BrandLockup";
 import { useCookieConsent } from "@/components/consent/CookieConsentContext";
 import { treatments as treatmentLinks } from "@/components/sections/expertise-data";
+import { publishedAreaSlugs } from "@/lib/area-data";
 import {
   ctaPhone,
   ctaTelPhone,
@@ -65,6 +66,10 @@ const exploreLinks = [
   { id: "doctors", label: "Doctors", href: "/doctors" },
   { id: "treatments", label: "Treatments", href: navHref("Treatments") },
   { id: "clinic", label: "Clinics", href: navHref("Clinic") },
+  /* /areas exists only once an area page passes its publish gate. */
+  ...(publishedAreaSlugs().length > 0
+    ? [{ id: "areas", label: "Areas we serve", href: "/areas" }]
+    : []),
   { id: "contact", label: "Contact", href: navHref("Contact") },
 ];
 

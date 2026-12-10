@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site-data";
 import { clinicLocations } from "@/lib/clinic-data";
+import { areaPages, publishedAreaSlugs } from "@/lib/area-data";
 
 /**
  * JSON-LD structured data for the site, built entirely from verified
@@ -45,6 +46,12 @@ function locationJsonLd(
   clinic: (typeof clinicLocations)[keyof typeof clinicLocations],
 ) {
   const url = `${SITE_URL}/clinic/${clinic.slug}`;
+  /* Localities with a published area page that routes to this clinic.
+     Empty until an area passes the publish gate. */
+  const areaServed = publishedAreaSlugs()
+    .map((slug) => areaPages[slug])
+    .filter((area) => area.primaryClinicSlug === clinic.slug)
+    .map((area) => ({ "@type": "Place", name: `${area.areaName}, Hyderabad` }));
 
   return {
     "@context": "https://schema.org",
@@ -60,6 +67,7 @@ function locationJsonLd(
     },
     openingHours: clinic.schemaOpeningHours,
     hasMap: clinic.directions,
+    ...(areaServed.length > 0 ? { areaServed } : {}),
     image: [
       new URL(clinic.primaryImage.src, SITE_URL).toString(),
       new URL(clinic.secondaryImage.src, SITE_URL).toString(),

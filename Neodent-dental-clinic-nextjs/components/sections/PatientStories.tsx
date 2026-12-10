@@ -451,7 +451,7 @@ export function PatientStories() {
         <div className={styles.header}>
           <div className={styles.titleBlock}>
             <Reveal as="h2" variant="mask" stagger={90} id="stories-title" className={styles.title}>
-              <span>What patients say.</span>
+              <span>What patients say.</span>{" "}
               <em>In their own words.</em>
             </Reveal>
             {/* Lede restored from the baseline (ledger home-te2b25f9f). */}
