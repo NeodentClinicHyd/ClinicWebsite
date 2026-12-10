@@ -1,4 +1,6 @@
 import { MapPin, Phone, Star } from "lucide-react";
+import Link from "next/link";
+import { areaPages, publishedAreaSlugs } from "@/lib/area-data";
 import { AppButton } from "@/components/ui/AppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import type { ClinicLocation } from "@/lib/clinic-data";
@@ -20,6 +22,10 @@ import styles from "./BranchDetails.module.css";
 
 export function BranchDetails({ clinic }: { clinic: ClinicLocation }) {
   const content = branchContent[clinic.slug];
+  /* Published area pages that send patients to this clinic. */
+  const servedAreas = publishedAreaSlugs()
+    .map((slug) => areaPages[slug])
+    .filter((area) => area.primaryClinicSlug === clinic.slug);
 
   return (
     <section
@@ -39,6 +45,18 @@ export function BranchDetails({ clinic }: { clinic: ClinicLocation }) {
                 {paragraph}
               </p>
             ))}
+            {servedAreas.length > 0 && (
+              <p className={`${styles.lede} ${styles.areas}`}>
+                Coming from{" "}
+                {servedAreas.map((area, index) => (
+                  <span key={area.slug}>
+                    {index > 0 && (index === servedAreas.length - 1 ? " or " : ", ")}
+                    <Link href={`/areas/${area.slug}`}>{area.areaName}</Link>
+                  </span>
+                ))}
+                ? See the route, landmarks and parking for your area.
+              </p>
+            )}
           </Reveal>
         </div>
 

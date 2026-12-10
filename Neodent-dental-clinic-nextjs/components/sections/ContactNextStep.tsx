@@ -76,11 +76,21 @@ const initialForm: FormState = { name: "", phone: "", clinic: "", enquiryType: "
 type Status = "idle" | "submitting" | "success" | "error";
 type ApiResponse = { ok?: boolean; message?: string; errors?: EnquiryFieldErrors };
 
-export function ContactNextStep() {
+export function ContactNextStep({
+  onlyClinic,
+  showHours = true,
+}: {
+  /** Show one clinic's call card only and preselect it in the form (area pages). */
+  onlyClinic?: Clinic;
+  /** Hide the hours line when the host page already shows the hours. */
+  showHours?: boolean;
+} = {}) {
   const uid = useId();
   const id = (field: string) => `consult-${field}-${uid}`;
+  const callCards = onlyClinic ? clinics.filter((clinic) => clinic.name === onlyClinic) : clinics;
+  const startForm: FormState = { ...initialForm, clinic: onlyClinic ?? "" };
 
-  const [form, setForm] = useState<FormState>(initialForm);
+  const [form, setForm] = useState<FormState>(startForm);
   const [errors, setErrors] = useState<EnquiryFieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -195,7 +205,7 @@ export function ContactNextStep() {
   };
 
   const sendAnother = () => {
-    setForm(initialForm);
+    setForm(startForm);
     setErrors({});
     setErrorMessage("");
     setTurnstileToken("");
@@ -225,14 +235,16 @@ export function ContactNextStep() {
           </p>
 
           <ul className={styles.clinics} aria-label="Call a clinic">
-            {clinics.map((clinic) => (
+            {callCards.map((clinic) => (
               <li key={clinic.name} className={styles.clinic}>
                 <p className={styles.clinicName}>{clinic.name}</p>
-                <p className={styles.clinicHours}>
-                  Mon to Sat, {clinic.hours}
-                  <br />
-                  Sunday holiday
-                </p>
+                {showHours && (
+                  <p className={styles.clinicHours}>
+                    Mon to Sat, {clinic.hours}
+                    <br />
+                    Sunday holiday
+                  </p>
+                )}
                 <a href={clinic.tel} className={styles.call} aria-label={`Call Neodent ${clinic.name}, ${clinic.phone}`}>
                   <Phone size={16} aria-hidden="true" />
                   {clinic.phone}

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site-data";
 import { clinicLocationSlugs } from "@/lib/clinic-data";
+import { publishedAreaSlugs } from "@/lib/area-data";
 
 /**
  * Native Next.js sitemap (served at /sitemap.xml).
@@ -20,6 +21,8 @@ import { clinicLocationSlugs } from "@/lib/clinic-data";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  /* Only areas that pass every publish gate (lib/area-data.ts) appear. */
+  const publishedAreas = publishedAreaSlugs();
 
   return [
     {
@@ -106,6 +109,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    ...(publishedAreas.length > 0
+      ? [
+          {
+            url: `${SITE_URL}/areas`,
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+          },
+          ...publishedAreas.map((slug) => ({
+            url: `${SITE_URL}/areas/${slug}`,
+            lastModified,
+            changeFrequency: "monthly" as const,
+            priority: 0.7,
+          })),
+        ]
+      : []),
     {
       url: `${SITE_URL}/contact`,
       lastModified,

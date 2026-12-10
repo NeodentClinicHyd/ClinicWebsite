@@ -1,0 +1,956 @@
+/* /areas/[slug]. The hero uses BranchHero.module.css directly; this file
+   covers the bands below it. Custom properties (--clinic-container,
+   --clinic-pad-y, --clinic-hairline, ...) come from BranchPage.module.css
+   on the page wrapper, so the rhythm matches /clinic/[slug]:
+   section padding clamp(72px, 8vw, 112px) (109px at 1366px wide).
+
+   Bands alternate ivory / sand (#ECE7DC) / dark like the home page and
+   the treatment pages. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: var(--clinic-container);
+  margin: 0 auto;
+}
+
+/* ---- Hero accent line: "Abids, Hyderabad" ------------------------- */
+/* BranchHero's .accent is a block; here the red italic serif area name
+   shares its line with the Manrope tail (", Hyderabad"). */
+.accentLine {
+  display: block;
+}
+.accentLine > span {
+  display: inline;
+}
+.noWrap {
+  white-space: nowrap;
+}
+.noWrap > span {
+  display: inline;
+}
+
+/* ---- Bands ---------------------------------------------------------- */
+.band {
+  padding: var(--clinic-pad-y) 0;
+}
+.ivory {
+  background: var(--neodent-ivory);
+  color: var(--neodent-ink);
+}
+.sand {
+  background: #ece7dc;
+  color: var(--neodent-ink);
+}
+.dark {
+  color: var(--neodent-ivory);
+  background-color: var(--clinic-dark-top);
+  background-image: linear-gradient(180deg, var(--clinic-dark-top) 0%, var(--clinic-dark-bottom) 100%);
+}
+
+/* ---- Draft banner (dev only) -------------------------------------- */
+.draft {
+  padding: 16px max(24px, calc((100% - 1180px) / 2));
+  background: #fff3cd;
+  color: #4d3b00;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.draft ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+/* ---- Shared type ---------------------------------------------------- */
+
+/* Section heading: 60px at the top end, 57px at 1366px, 36px on phones. */
+.title {
+  max-width: 980px;
+  margin: 0 0 clamp(28px, 3vw, 40px);
+  font-family: var(--app-font-serif);
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--neodent-ink);
+  text-wrap: balance;
+}
+.titleDark {
+  color: #f1eee7;
+}
+.subtitle {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--neodent-ink);
+}
+.linkRow {
+  margin: 16px 0 0;
+}
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--neodent-red-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+.textLink:hover {
+  text-decoration: underline;
+}
+.textLinkLight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--neodent-ivory);
+  font-weight: 700;
+}
+.inlineLink {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--neodent-red);
+  text-underline-offset: 3px;
+}
+.inlineLink:hover {
+  color: var(--neodent-red-dark);
+}
+
+/* ---- Intro + clinic card ------------------------------------------ */
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  width: var(--clinic-container);
+  margin: 0 auto;
+}
+.prose {
+  min-width: 0;
+  max-width: 68ch;
+}
+.prose .title {
+  max-width: none;
+}
+.prose p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(38, 48, 51, 0.86);
+}
+.card {
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--neodent-surface);
+  border: 1px solid var(--clinic-hairline);
+  border-radius: 20px;
+  box-shadow: var(--clinic-card-shadow);
+}
+@media (min-width: 1024px) {
+  .card {
+    position: sticky;
+    top: calc(var(--nav-height-desktop) + 24px);
+  }
+}
+.cardTitle {
+  margin: 0 0 6px;
+  font-family: var(--app-font-serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+.facts {
+  margin: 0;
+}
+.facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--clinic-hairline);
+}
+.facts > div:first-child {
+  border-top: 0;
+}
+.facts dt {
+  color: var(--neodent-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.facts dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.facts address {
+  font-style: normal;
+}
+.facts a {
+  font-weight: 700;
+  color: var(--neodent-ink);
+}
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.star {
+  flex: none;
+  color: var(--neodent-red);
+  fill: currentColor;
+}
+.ratingNote {
+  display: block;
+  margin-top: 4px;
+  color: var(--neodent-muted);
+  font-size: 13px;
+}
+
+/* ---- Directions ---------------------------------------------------- */
+.directionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: 16px;
+}
+.steps,
+.times,
+.landmarks {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  line-height: 1.65;
+}
+
+.times {
+  list-style: none;
+  padding-left: 0;
+}
+
+.start {
+  margin: 0 0 14px;
+  line-height: 1.65;
+}
+.note {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--neodent-muted);
+}
+.factGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin: 8px 0 0;
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid rgba(38, 48, 51, 0.18);
+}
+.factList {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+/* Fact groups are <details>. From 768px they read as plain open columns
+   (no toggle); on phones they are accordion rows. */
+.factGroup {
+  min-width: 0;
+}
+.factSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  list-style: none;
+}
+.factSummary::-webkit-details-marker {
+  display: none;
+}
+.factSummary .subtitle {
+  margin: 0 0 12px;
+}
+@media (min-width: 768px) {
+  .factSummary {
+    pointer-events: none;
+  }
+  .factSummary .chevron {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .factGrid {
+    gap: 0;
+    padding-top: 0;
+    border-top: 1px solid rgba(38, 48, 51, 0.18);
+  }
+  .factGroup {
+    border-bottom: 1px solid rgba(38, 48, 51, 0.18);
+  }
+  .factSummary {
+    min-height: 56px;
+    cursor: pointer;
+  }
+  .factSummary .subtitle {
+    margin: 0;
+  }
+  .factSummary:focus-visible {
+    outline: 2px solid var(--neodent-ink);
+    outline-offset: 2px;
+  }
+  .factGroup[open] .chevron {
+    transform: rotate(180deg);
+  }
+  .factGroup .factList {
+    padding: 4px 0 20px;
+  }
+}
+.factList dt {
+  font-weight: 700;
+}
+.factList dd {
+  margin: 2px 0 0;
+  line-height: 1.6;
+  color: rgba(38, 48, 51, 0.86);
+}
+.pending {
+  padding: 16px 18px;
+  border: 1px dashed var(--clinic-hairline);
+  border-radius: 12px;
+  color: var(--neodent-muted);
+}
+
+/* ---- Which clinic ------------------------------------------------- */
+.whichGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.branch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 32px);
+  background: var(--neodent-surface);
+  border: 1px solid var(--clinic-hairline);
+  border-radius: 20px;
+}
+.branch h3 {
+  margin: 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 400;
+}
+.branch p {
+  margin: 0;
+  line-height: 1.6;
+}
+.primary {
+  border-color: var(--neodent-red);
+  box-shadow: var(--clinic-card-shadow);
+}
+.branchTag {
+  color: var(--neodent-red-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.branch:not(.primary) .branchTag {
+  color: var(--neodent-muted);
+}
+.branchHours {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.branchLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ---- Photographs --------------------------------------------------- */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photos li {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.photoFrame {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  max-height: min(480px, 60dvh);
+  overflow: hidden;
+  border-radius: var(--clinic-radius);
+  background: #1b1d1f;
+}
+.photo {
+  object-fit: cover;
+}
+.photos span {
+  font-size: 14px;
+  color: var(--clinic-ivory-muted);
+}
+
+/* ---- Team: founder card ------------------------------------------- */
+
+/* ---- FAQ accordion (same pattern as the treatment pages) ---------- */
+
+.faqItem {
+  border-bottom: 1px solid rgba(38, 48, 51, 0.16);
+}
+.faqSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 16px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+.faqSummary:focus-visible {
+  outline: 2px solid var(--neodent-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.faqQuestion {
+  margin: 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--neodent-ink);
+  text-wrap: balance;
+  transition: color 0.2s ease;
+}
+.faqSummary:hover .faqQuestion,
+.faqItem[open] .faqQuestion {
+  color: var(--neodent-red-dark);
+}
+.chevron {
+  flex: none;
+  color: var(--neodent-red);
+  transition: transform 0.28s ease;
+}
+.faqItem[open] .chevron {
+  transform: rotate(180deg);
+}
+.faqAnswer {
+  margin: 0;
+  padding: 0 44px 24px 4px;
+  max-width: 64ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgba(38, 48, 51, 0.9);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faqItem[open] .faqAnswer {
+    animation: faqOpen 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes faqOpen {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- Related areas (slim sand band) -------------------------------- */
+
+/* ---- Tablet and phone ---------------------------------------------- */
+@media (max-width: 1023px) {
+  .introGrid,
+  .directionsGrid,
+  .factGrid,
+  .whichGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .prose p {
+    font-size: 16px;
+  }
+  .faqSummary {
+    padding-inline: 0;
+  }
+  .faqAnswer {
+    padding-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqQuestion,
+  .chevron {
+    transition: none;
+  }
+}
+
+/* =====================================================================
+   Polish pass: home-page devices on the area page.
+   ===================================================================== */
+
+/* ---- Two-line headings: ink lead + red italic accent (home .title) --- */
+.titleLead {
+  display: block;
+}
+.titleAccent {
+  color: var(--neodent-red);
+  font-style: italic;
+}
+.titleDark .titleAccent {
+  color: var(--neodent-red);
+}
+
+/* ---- Sticky card columns ---------------------------------------------- */
+.cardCol {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .cardCol {
+    position: sticky;
+    top: calc(var(--nav-height-desktop) + 24px);
+  }
+  .cardCol .card {
+    position: static;
+  }
+}
+.cardCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 18px;
+  border: 1px solid var(--neodent-ink);
+  color: var(--neodent-ink);
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cardCta:hover {
+  background: var(--neodent-ink);
+  color: var(--neodent-surface);
+}
+.cardCta:focus-visible {
+  outline: 2px solid var(--neodent-ink);
+  outline-offset: 3px;
+}
+
+/* ---- Travel-time stat tiles -------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 22px 20px;
+  border-radius: 4px 32px 4px 4px;
+  background: var(--neodent-surface);
+  border: 1px solid rgba(38, 48, 51, 0.1);
+}
+.statFigure {
+  font-family: var(--app-font-serif);
+  font-size: clamp(34px, 3.4vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--neodent-red);
+}
+.statLabel {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--neodent-ink);
+}
+.statDetail {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(38, 48, 51, 0.72);
+}
+.directionsGrid {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+/* ---- Route timeline (home "What to expect" red dots) ------------------- */
+.steps {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 14px;
+  left: 7px;
+  width: 2px;
+  background: var(--neodent-red);
+}
+.steps li {
+  position: relative;
+  padding: 0 0 18px 36px;
+  line-height: 1.6;
+  counter-increment: step;
+}
+.steps li:last-child {
+  padding-bottom: 0;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--neodent-red);
+  box-shadow: 0 0 0 4px #ece7dc;
+}
+.arrive {
+  display: flex;
+  gap: 12px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--neodent-red);
+  border-radius: 0 12px 12px 0;
+  background: rgba(255, 254, 250, 0.7);
+}
+.arrive p {
+  margin: 0;
+  line-height: 1.65;
+}
+.arriveIcon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--neodent-red);
+}
+
+/* ---- Landmarks ----------------------------------------------- */
+.landmarks {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(38, 48, 51, 0.16);
+}
+.landmarks li {
+  display: grid;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(38, 48, 51, 0.16);
+}
+.landmarks li > span:last-child {
+  display: grid;
+  gap: 4px;
+  line-height: 1.6;
+}
+.landmarks li > span:last-child > span {
+  color: rgba(38, 48, 51, 0.78);
+}
+
+/* ---- Fact groups: icon chips ------------------------------------------ */
+.factGrid {
+  margin-top: clamp(36px, 4vw, 56px);
+}
+.factGroup {
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 254, 250, 0.7);
+  border: 1px solid rgba(38, 48, 51, 0.08);
+}
+.factSummary {
+  justify-content: flex-start;
+}
+.factSummary .subtitle {
+  margin: 0;
+  flex: 1;
+}
+.factIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--neodent-red-soft, #f8e3e2);
+  color: var(--neodent-red-dark);
+}
+@media (min-width: 768px) {
+  .factGrid {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .factSummary {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 767px) {
+  .factGrid {
+    gap: 10px;
+    border-top: 0;
+  }
+  .factGroup {
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(38, 48, 51, 0.08);
+  }
+}
+
+/* ---- Which clinic: location lines -------------------------------------- */
+.branchWhere {
+  display: flex;
+  gap: 8px;
+  color: rgba(38, 48, 51, 0.82);
+}
+.branchWhere svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--neodent-red);
+}
+.primary {
+  background: linear-gradient(180deg, #fffefa 0%, #fbf4f1 100%);
+}
+
+/* ---- Treatments: split head + home-style cards (4 x 2) ------------------ */
+
+/* ---- Team stats ---------------------------------------------------------- */
+
+/* ---- FAQ: accordion left, sticky dark help card right ------------------ */
+.faqLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 0;
+  align-items: start;
+}
+.faqHead {
+  grid-column: 1 / -1;
+}
+.faqList {
+  grid-column: 1;
+  min-width: 0;
+  border-top: 1px solid rgba(38, 48, 51, 0.16);
+}
+.helpCol {
+  grid-column: 2;
+  position: sticky;
+  top: calc(var(--nav-height-desktop) + 24px);
+  min-width: 0;
+}
+.help {
+  padding: clamp(24px, 2.8vw, 32px);
+  border-radius: 4px 56px 4px 4px;
+  background: var(--neodent-charcoal);
+  color: var(--neodent-ivory);
+}
+.helpTitle {
+  margin: 0 0 12px;
+  font-family: var(--app-font-serif);
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.helpText {
+  margin: 0;
+  line-height: 1.65;
+  color: rgba(248, 246, 239, 0.78);
+}
+.helpActions {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.helpActions :global(.button) {
+  width: 100%;
+  justify-content: center;
+}
+.helpLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid rgba(248, 246, 239, 0.35);
+  color: var(--neodent-ivory);
+  font-weight: 700;
+}
+.helpLink:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Other areas: chips -------------------------------------------------- */
+
+/* ---- Responsive ---------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .faqLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faqList,
+  .helpCol {
+    grid-column: 1;
+  }
+  .helpCol {
+    position: static;
+    margin-top: 28px;
+  }
+}
+@media (max-width: 599px) {
+  .stat {
+    padding: 16px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardCta {
+    transition: none;
+  }
+}
+
+/* ---- Phones: compact directions and treatments ------------------------ */
+@media (max-width: 599px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .stat {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 14px;
+    padding: 14px 16px;
+  }
+  .statFigure {
+    font-size: 28px;
+    grid-row: 1;
+  }
+  .statLabel {
+    margin: 0;
+    grid-row: 1;
+  }
+  .statDetail {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+}
+
+/* ---- Explore hub: onward links (home treatment-card style) ------------- */
+.hub {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.hubCard {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 14px;
+  border: 1px solid rgba(38, 48, 51, 0.12);
+  border-radius: 18px;
+  background: var(--neodent-surface);
+  box-shadow: 0 1px 0 rgba(22, 28, 30, 0.04);
+}
+.hubTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(38, 48, 51, 0.12);
+  font-family: var(--app-font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--neodent-ink);
+}
+.hubIcon {
+  flex: none;
+  color: var(--neodent-red);
+}
+.hubList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hubLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(38, 48, 51, 0.07);
+  color: var(--neodent-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+.hubList li:last-child .hubLink {
+  border-bottom: 0;
+}
+.hubLink svg {
+  flex: none;
+  color: var(--neodent-red);
+  transition: transform 0.2s ease;
+}
+.hubLink:hover {
+  color: var(--neodent-red-dark);
+}
+.hubLink:hover svg {
+  transform: translateX(3px);
+}
+.hubLink:focus-visible {
+  outline: 2px solid var(--neodent-red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (max-width: 1023px) {
+  .hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .hub {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .hubCard {
+    padding: 18px 18px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hubLink,
+  .hubLink svg {
+    transition: none;
+  }
+  .hubLink:hover svg {
+    transform: none;
+  }
+}
