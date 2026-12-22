@@ -274,13 +274,6 @@ export function ClinicalLeadership({
             <li className={styles.member} key={member.id}>
               <div className={styles.memberPhoto}>
                 <Portrait member={member} frame={MEMBER_FRAME} />
-                {member.consultsOnline && (
-                  <span className={styles.onlineTag}>
-                    <span className={styles.onlineDot} aria-hidden="true" />
-                    Online
-                    <span className={styles.srOnly}> video consultations</span>
-                  </span>
-                )}
               </div>
               <h4 className={styles.memberName}>{fullName(member)}</h4>
               <p className={styles.memberDetail}>
@@ -288,16 +281,6 @@ export function ClinicalLeadership({
                   <span key={line}>{index > 0 && <br />}{line}</span>
                 ))}
               </p>
-              {member.consultsOnline && (
-                <Link
-                  className={`${styles.profileLink} ${styles.memberOnline}`}
-                  href={ONLINE_CONSULT_PATH}
-                  data-testid={`link-online-consult-${member.id}`}
-                >
-                  Consults online<span className={styles.srOnly}>: book a video consultation with {fullName(member)}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              )}
             </li>
           ))}
         </Reveal>
