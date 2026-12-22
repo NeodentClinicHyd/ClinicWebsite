@@ -66,6 +66,7 @@ const exploreLinks = [
   { id: "doctors", label: "Doctors", href: "/doctors" },
   { id: "treatments", label: "Treatments", href: navHref("Treatments") },
   { id: "clinic", label: "Clinics", href: navHref("Clinic") },
+  { id: "online-consultation", label: "Online consultation", href: navHref("Online Consultation") },
   /* /areas exists only once an area page passes its publish gate. */
   ...(publishedAreaSlugs().length > 0
     ? [{ id: "areas", label: "Areas we serve", href: "/areas" }]

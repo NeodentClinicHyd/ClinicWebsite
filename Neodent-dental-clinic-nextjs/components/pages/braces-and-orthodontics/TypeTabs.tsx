@@ -27,6 +27,20 @@ function Photo({ type, sizes, alt }: { type: BraceType; sizes: string; alt: stri
   );
 }
 
+function Badge({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={`${styles.badge} ${className ?? ""}`}>
+      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">
+        <path
+          fill="currentColor"
+          d="M8 1.2l2.03 4.2 4.6.6-3.36 3.2.84 4.56L8 11.56 3.89 13.76l.84-4.56L1.37 6l4.6-.6z"
+        />
+      </svg>
+      {text}
+    </span>
+  );
+}
+
 export function TypeTabs({
   types,
   label,
@@ -84,9 +98,12 @@ export function TypeTabs({
               aria-selected={selected}
               aria-controls={`brc-type-panel-${type.id}`}
               tabIndex={selected ? 0 : -1}
-              className={styles.tab}
+              className={`${styles.tab} ${type.recommended ? styles.tabRecommended : ""}`}
               onClick={() => select(index, false)}
             >
+              {type.recommended ? (
+                <Badge text={type.recommended} className={styles.tabBadge} />
+              ) : null}
               <Photo type={type} alt="" sizes="120px" />
               <span className={styles.tabName}>{type.name}</span>
             </button>
@@ -136,6 +153,7 @@ export function TypeTabs({
 
               <div className={styles.right}>
                 <div className={styles.head}>
+                  {type.recommended ? <Badge text={type.recommended} /> : null}
                   <h3 className={styles.name}>{type.name}</h3>
                   <p className={styles.summary}>{type.summary}</p>
                 </div>

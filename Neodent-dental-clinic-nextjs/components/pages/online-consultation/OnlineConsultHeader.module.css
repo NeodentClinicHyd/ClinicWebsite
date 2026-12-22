@@ -1,0 +1,283 @@
+/* Page header: the /doctors header recipe (dark ground from
+   DoctorsBackdrop, copy left, media right). Load animation is plain CSS
+   keyframes (transform and opacity), off under reduced motion, so it
+   never leaves content hidden without JavaScript. */
+
+.header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--neodent-ivory);
+  background-color: var(--doc-dark-top);
+  background-image: linear-gradient(180deg, var(--doc-dark-top) 0%, var(--doc-dark-bottom) 100%);
+  padding: calc(var(--nav-height-desktop) + clamp(10px, 2vw, 28px)) 0 clamp(48px, 5vw, 72px);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 80px);
+  width: var(--doc-container);
+  margin: 0 auto;
+}
+
+.copy {
+  min-width: 0;
+  max-width: 620px;
+}
+
+/* ---- Breadcrumb ---- */
+.crumbList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: rgba(248, 246, 239, 0.78);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.crumb [aria-current="page"] {
+  color: var(--neodent-ivory);
+}
+.crumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  margin: 0 -6px;
+  color: rgba(248, 246, 239, 0.78);
+  transition: color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .crumbLink:hover {
+    color: var(--neodent-ivory);
+    text-decoration: underline;
+  }
+}
+.crumbLink:focus-visible {
+  outline: 2px solid var(--neodent-ivory);
+  outline-offset: 2px;
+}
+.sep {
+  color: rgba(248, 246, 239, 0.4);
+}
+
+/* ---- Text ---- */
+/* Line eyebrow, as the /doctors header. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  color: rgba(248, 246, 239, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--neodent-red);
+}
+
+.headline {
+  margin: 14px 0 0;
+  font-family: var(--app-font-serif);
+  font-size: var(--type-hero-supporting);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.accent {
+  color: var(--neodent-red);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.lede {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: var(--doc-ivory-muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.call {
+  min-height: 52px;
+  border-color: rgba(248, 246, 239, 0.45);
+  color: rgba(248, 246, 239, 0.92);
+}
+.call:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(248, 246, 239, 0.75);
+  color: var(--neodent-surface);
+}
+.call:focus-visible {
+  outline: 2px solid var(--neodent-ivory);
+  outline-offset: 3px;
+}
+.note {
+  margin: 14px 0 0;
+  color: rgba(248, 246, 239, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- Doctor card ---- */
+.doctor {
+  justify-self: end;
+  width: min(100%, 360px);
+  margin: 0;
+  padding: 12px 12px 18px;
+  border: 1px solid var(--doc-glass-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.75);
+}
+/* Two classes, so it wins over the shared frame's capped width. */
+.doctor .portrait {
+  width: 100%;
+}
+.doctorText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 14px 6px 0;
+}
+.doctorKicker {
+  color: rgba(248, 246, 239, 0.66);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.doctorName {
+  margin: 4px 0 4px;
+  font-family: var(--app-font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.doctorDetail {
+  color: var(--doc-ivory-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---- Tablet and phone ---- */
+@media (max-width: 1023px) {
+  .header {
+    padding-top: calc(var(--nav-height-mobile) + 8px);
+    padding-bottom: 44px;
+  }
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .doctor {
+    justify-self: start;
+  }
+}
+@media (max-width: 767px) {
+  .headline {
+    margin-top: 14px;
+    line-height: 1.06;
+  }
+  .lede {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 22px;
+  }
+  .actions :global(.button) {
+    width: 100%;
+  }
+  /* Phones: photo left, text right (the DoctorsLeadership card), so
+     the portrait does not push the page content a screen down. */
+  .doctor {
+    display: grid;
+    grid-template-columns: minmax(0, 116px) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 10px 14px 10px 10px;
+    border-radius: 16px;
+  }
+  .doctorText {
+    margin: 0;
+  }
+  .doctorKicker {
+    font-size: 11px;
+  }
+  .doctorName {
+    margin: 2px 0;
+    font-size: 22px;
+  }
+  .doctorDetail {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+
+/* ---- Load animation ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in0,
+  .in1,
+  .in2,
+  .in3,
+  .in4,
+  .inCard {
+    animation: rise 700ms var(--doc-ease) both;
+  }
+  .in1 {
+    animation-delay: 60ms;
+  }
+  .in2 {
+    animation-delay: 140ms;
+  }
+  .in3 {
+    animation-delay: 240ms;
+  }
+  .in4 {
+    animation-delay: 340ms;
+  }
+  .inCard {
+    animation-delay: 180ms;
+  }
+}

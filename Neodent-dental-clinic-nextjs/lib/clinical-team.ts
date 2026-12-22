@@ -32,6 +32,8 @@ export type ClinicalTeamMember = {
   crop?: PortraitCrop;
   initials?: string;
   href?: string;
+  /** Gives online video consultations: cards link to the online consultation page. */
+  consultsOnline?: boolean;
 };
 
 /**
@@ -90,11 +92,13 @@ export const clinicalTeam: readonly ClinicalTeamMember[] = [
     label: "Clinical team",
     group: "specialist",
     nameLines: ["Dr. Safoora", "Talha"],
-    detailLines: ["BDS · 12+ years"],
+    // "Cosmetic Dental Surgeon" supplied by the doctor (Dec 2026).
+    detailLines: ["BDS · Cosmetic Dental Surgeon", "12+ years"],
     alt: "Dr. Safoora Talha",
     image: "/assets/Dr.Safoora-Talha.png",
     crop: { file: [401, 550], width: 105, left: -5, top: -1 },
     initials: "ST",
+    consultsOnline: true,
   },
   {
     id: "muqeet",

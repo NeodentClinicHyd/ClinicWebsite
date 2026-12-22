@@ -132,6 +132,34 @@
   outline: 2px solid var(--neodent-ivory);
   outline-offset: 3px;
 }
+/* "Can't visit?" line under the hero actions (online consultation). */
+.onlineLine {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: rgba(251, 250, 247, 0.78);
+  font-size: 15px;
+  line-height: 1.55;
+  animation: rise 1s 0.4s both cubic-bezier(0.16, 0.72, 0.2, 1);
+}
+.onlineLink {
+  color: var(--neodent-ivory);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--neodent-red);
+  text-underline-offset: 4px;
+}
+.onlineLink:hover {
+  text-decoration-thickness: 2px;
+}
+.onlineLink:focus-visible {
+  outline: 2px solid var(--neodent-ivory);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onlineLine {
+    animation: none;
+  }
+}
 
 /* Framed photograph: offset red hairline + corner tick (.exp-intro-frame),
    one step larger than the About plate because it is the only visual. */

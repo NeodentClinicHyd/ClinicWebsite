@@ -22,7 +22,15 @@ import type { FeaturedTreatmentId } from "@/lib/featured-treatment-catalog";
    are dated by `factsVerifiedOn`.
    ------------------------------------------------------------------ */
 
-export const areaSlugs = ["abids", "himayat-nagar", "malakpet"] as const;
+export const areaSlugs = [
+  "abids",
+  "himayat-nagar",
+  "malakpet",
+  "basheer-bagh",
+  "banjara-hills",
+  "santosh-nagar",
+  "afzalgunj",
+] as const;
 export type AreaSlug = (typeof areaSlugs)[number];
 
 export type AreaFaq = { question: string; answer: string };
@@ -270,7 +278,7 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
           "Patients from Abids are seen at Neodent's Nampally clinic, about 850 metres from Abids GPO. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
       },
     ],
-    relatedAreaSlugs: ["himayat-nagar", "malakpet"],
+    relatedAreaSlugs: ["himayat-nagar", "malakpet", "basheer-bagh", "afzalgunj"],
     published: true,
     factsVerifiedOn: "2026-12-10",
     signedOffOn: "2026-12-10",
@@ -406,7 +414,7 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
           "Patients from Himayat Nagar are seen at Neodent's Nampally clinic, about 2.8 km away via Basheerbagh. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
       },
     ],
-    relatedAreaSlugs: ["abids", "malakpet"],
+    relatedAreaSlugs: ["abids", "malakpet", "basheer-bagh", "banjara-hills"],
     published: true,
     factsVerifiedOn: "2026-12-10",
     signedOffOn: "2026-12-10",
@@ -554,10 +562,554 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
           "Patients from Malakpet are seen at Neodent's Nampally clinic, about 4.8 km away by road or four stops on the Metro Red Line. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
       },
     ],
-    relatedAreaSlugs: ["abids", "himayat-nagar"],
+    relatedAreaSlugs: ["abids", "himayat-nagar", "santosh-nagar", "afzalgunj"],
     published: true,
     factsVerifiedOn: "2026-12-10",
     signedOffOn: "2026-12-10",
+  },
+
+  "basheer-bagh": {
+    slug: "basheer-bagh",
+    areaName: "Basheer Bagh",
+    primaryClinicSlug: "nampally",
+    secondaryClinicSlug: "mehdipatnam",
+    seo: {
+      title: "Dental Hospital Near Basheer Bagh, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Basheer Bagh: Neodent Nampally, 2 km away. Root canal, implants, full mouth rehab, braces. Mon-Sat 10:30 AM-5 PM. +91 90305 98081.",
+    },
+    h1: "Dental Hospital Near Basheer Bagh, Hyderabad",
+    heroLede:
+      "Neodent's Nampally clinic is about 2 km from Basheer Bagh, a ten-minute drive through Abids outside peak hours. Here are the route, the landmarks to watch for and the hours to plan around.",
+    localIntro: {
+      title: "A short drive from Basheer Bagh.",
+      paragraphs: [
+        "Basheer Bagh (often written Basheerbagh) has no Neodent clinic of its own. The nearest one is our Nampally clinic, roughly 2 km to the south, inside the Medwin Hospital Complex at Raghav Ratna Towers on Chirag Ali Lane. We would rather tell you that now than have you look for a signboard on Basheer Bagh Road.",
+        "Many people in and around Basheer Bagh spend the working day in the offices, colleges and institutions of the area. The Nampally clinic is open from 10:30 AM to 5:00 PM, Monday to Saturday, which fits a late-morning appointment or a longer break from work. Outside the busiest hours the drive takes about ten minutes, so a review or a scaling visit does not cost you half a day.",
+        "The Nampally team treats patients who need dental implants, root canal treatment, braces, smile design, composite build-ups, scaling and full mouth rehabilitation, and the practice has been seeing families in Hyderabad since 1994. Describe your concern when you call and the team will tell you how soon to come in and what to bring with you.",
+      ],
+    },
+    directions: {
+      startingPoint: "Basheer Bagh Circle, on Basheerbagh Main Road",
+      route: [
+        "From Basheer Bagh Circle, head south on Basheerbagh Main Road past Nizam College.",
+        "Continue through Gunfoundry Junction towards Abids.",
+        "At Abids GPO Circle, turn right onto Chapel Road.",
+        "Turn onto Chirag Ali Lane and go about 250 metres to Metro Pillar #A1270, outside Raghav Ratna Towers and the Medwin Hospital Complex.",
+      ],
+      finalApproach: nampallyFinalApproach,
+      travelTimes: [
+        { label: "Car or auto", value: "about 8–12 min at 11 AM, 15–22 min at 6 PM (about 2 km)" },
+        { label: "Two-wheeler", value: "about 6–9 min at 11 AM, 12–16 min at 6 PM" },
+        { label: "Bus and walk", value: "about 15–20 min off-peak, 25–30 min at peak times" },
+      ],
+      landmarks: [
+        {
+          name: "Basheer Bagh Circle",
+          detail: "The starting junction on Basheerbagh Main Road. Head towards Abids from here.",
+        },
+        {
+          name: "Nizam College",
+          detail: "On the Basheerbagh stretch, shortly after you leave the circle. Keep going straight.",
+        },
+        {
+          name: "Abids GPO Circle",
+          detail: "Turn right here onto Chapel Road for the last 850 metres.",
+        },
+        {
+          name: "Medwin Hospital Complex and Metro Pillar #A1270",
+          detail: "The clinic is inside the Medwin Hospital Complex on Chirag Ali Lane.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Bus",
+          detail:
+            "TSRTC route 236 runs along Basheerbagh to Abids and Nampally. From the Abids stop it is a 5–9 minute walk to Chirag Ali Lane.",
+        },
+        {
+          label: "Metro",
+          detail:
+            "Basheer Bagh has no Metro station of its own. The nearest Red Line station is Assembly, one stop before Nampally, and Nampally Metro Station is about 230 m from the clinic. An auto from Basheer Bagh straight to the clinic is usually quicker than walking to a station first.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Ask for \"Medwin Hospital, Chirag Ali Lane, via Abids\".",
+        },
+      ],
+      parking: nampallyParking,
+      accessibility: nampallyAccessibility,
+    },
+    eveningRoute: {
+      route: "Basheer Bagh → Lakdikapul → Masab Tank flyover → Humayun Nagar",
+      distance: "about 6.5 km",
+      time: "about 22–30 min by auto or car",
+    },
+    localInfo: {
+      commonTreatments: [
+        "scaling and polishing",
+        "root canal treatment",
+        "composite fillings",
+        "smile design",
+        "dental implants",
+      ],
+      patientNote:
+        "Office-goers and college staff from the Basheer Bagh area often book a daytime slot at the Nampally clinic.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 4,
+    galleryPick: [0, 2, 5],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How far is Neodent Nampally from Basheer Bagh Circle?",
+        answer:
+          "About 2 km by road through Gunfoundry Junction and Abids GPO Circle. Outside rush hour the drive takes 8–12 minutes by car or auto.",
+      },
+      {
+        question: "Can I book a lunch-time appointment from Basheer Bagh?",
+        answer:
+          "Yes. The Nampally clinic is open from 10:30 AM to 5:00 PM, Monday to Saturday, so a visit in the late morning or early afternoon is possible. Call +91 90305 98081 to agree a time.",
+      },
+      {
+        question: "Is there a bus from Basheer Bagh towards the Nampally clinic?",
+        answer:
+          "TSRTC route 236 runs along Basheerbagh to Abids and Nampally. Get down near Abids GPO and walk 850 metres along Chapel Road and Chirag Ali Lane, or take an auto for the last stretch.",
+      },
+      {
+        question: "Is there a Neodent clinic on Basheer Bagh Road?",
+        answer:
+          "No. Neodent has two clinics, in Nampally and Mehdipatnam. The Nampally clinic is the nearest to Basheer Bagh, and the map link on this page shows the entrance.",
+      },
+      {
+        question: "What if I finish work in Basheer Bagh after 5:00 PM?",
+        answer:
+          "Nampally closes at 5:00 PM. The Mehdipatnam clinic is open from 4:00 PM to 8:00 PM, Monday to Saturday, and is about 22–30 minutes away by auto or car. Call ahead to confirm a slot.",
+      },
+      {
+        question: "Where do I park when I arrive from Basheer Bagh?",
+        answer:
+          "Paid visitor parking is available inside the Raghav Ratna Towers and Medwin Hospital compound. Street slots on Chirag Ali Lane fill up between 11:30 AM and 2:30 PM on weekdays.",
+      },
+      {
+        question: "Which dental treatments are available near Basheer Bagh?",
+        answer:
+          "Patients from Basheer Bagh are seen at Neodent's Nampally clinic, about 2 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["abids", "himayat-nagar", "banjara-hills", "afzalgunj"],
+    published: true,
+    factsVerifiedOn: "2026-12-19",
+    signedOffOn: "2026-12-19",
+  },
+
+  "banjara-hills": {
+    slug: "banjara-hills",
+    areaName: "Banjara Hills",
+    primaryClinicSlug: "nampally",
+    secondaryClinicSlug: "mehdipatnam",
+    seo: {
+      title: "Dental Hospital Near Banjara Hills, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Banjara Hills: Neodent Nampally, 5.5 km away. Root canal, implants, smile design, braces. Mon-Sat 10:30 AM-5 PM. +91 90305 98081.",
+    },
+    h1: "Dental Hospital Near Banjara Hills, Hyderabad",
+    heroLede:
+      "From Banjara Hills, Neodent's Nampally clinic is about 5.5 km away via Khairatabad and Lakdikapul. Here is how to get there, which Metro stations help and when the Mehdipatnam clinic is the better choice.",
+    localIntro: {
+      title: "Reaching Neodent from Banjara Hills.",
+      paragraphs: [
+        "Banjara Hills is a large locality, and the journey to Neodent depends on where in it you start. Neodent does not have a clinic in Banjara Hills. The Nampally clinic, in the Medwin Hospital Complex at Raghav Ratna Towers on Chirag Ali Lane, is the one we suggest first, and the distances on this page are measured from Road No. 1 near the Taj Krishna.",
+        "The road to Nampally runs east through Khairatabad and Lakdikapul, and it carries heavy traffic in the morning and evening. If you can plan a visit between mid-morning and early afternoon, the trip is far easier. The Metro Red Line is a sensible alternative: Khairatabad is three stops from Nampally, and the station exit is a short walk from the clinic.",
+        "Much of Banjara Hills is nearer to our Mehdipatnam clinic, about 4 km from Road No. 1, which opens from 4:00 PM to 8:00 PM and suits anyone who works until the evening. Call either clinic with your area and the time you are free, and the team will say which one is more convenient. Both offer implants, root canal treatment, braces, smile design, composite build-ups, scaling and full mouth rehabilitation.",
+      ],
+    },
+    directions: {
+      startingPoint: "Banjara Hills Road No. 1, near the Taj Krishna",
+      route: [
+        "From Banjara Hills Road No. 1, head east to Khairatabad Junction.",
+        "Continue past Khairatabad to Lakdikapul.",
+        "From Lakdikapul, go past the Telangana Assembly and follow Nampally Station Road towards Nampally.",
+        "Join Chapel Road and turn onto Chirag Ali Lane, then go about 250 metres to Metro Pillar #A1270, outside Raghav Ratna Towers and the Medwin Hospital Complex.",
+      ],
+      finalApproach: nampallyFinalApproach,
+      travelTimes: [
+        { label: "Car or auto", value: "about 15–22 min at 11 AM, 28–40 min at 6 PM (about 5.5 km)" },
+        { label: "Two-wheeler", value: "about 13–18 min at 11 AM, 22–30 min at 6 PM" },
+        { label: "Metro (Red Line)", value: "about 25–35 min including the auto ride to Irrum Manzil or Khairatabad station" },
+      ],
+      landmarks: [
+        {
+          name: "Khairatabad Junction",
+          detail: "The first big junction east of Banjara Hills Road No. 1. Keep going east.",
+        },
+        {
+          name: "Lakdikapul",
+          detail: "Roughly halfway. The road slows down here at busy hours.",
+        },
+        {
+          name: "Telangana Assembly and Nampally Station Road",
+          detail: "Pass the Assembly and follow Nampally Station Road for the final stretch to Chapel Road.",
+        },
+        {
+          name: "Medwin Hospital Complex and Metro Pillar #A1270",
+          detail: "The clinic is inside the Medwin Hospital Complex on Chirag Ali Lane.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Metro",
+          detail:
+            "Banjara Hills has no Red Line station of its own. The nearest are Irrum Manzil and Khairatabad, a short auto ride from Road No. 1. Board towards LB Nagar and ride to Nampally (4 stops from Irrum Manzil, 3 from Khairatabad), leave Nampally Metro Station by Gate C and walk about 230 m to the Medwin Hospital Complex.",
+        },
+        {
+          label: "Bus",
+          detail:
+            "TSRTC buses run from the Banjara Hills and Khairatabad side towards Nampally and Abids. Ask the conductor for the Nampally Station Road stop.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Drivers know \"Medwin Hospital, Chirag Ali Lane, Nampally\".",
+        },
+      ],
+      parking: nampallyParking,
+      accessibility: nampallyAccessibility,
+    },
+    eveningRoute: {
+      route: "Banjara Hills Road No. 1 → Masab Tank → Humayun Nagar",
+      distance: "about 4 km",
+      time: "about 12–20 min by auto or car",
+    },
+    localInfo: {
+      commonTreatments: [
+        "smile design",
+        "dental implants",
+        "braces and orthodontics",
+        "composite build-up",
+        "full mouth rehabilitation",
+      ],
+      patientNote:
+        "Patients from Banjara Hills often come for planned cosmetic and implant work and choose a weekday slot away from rush hour.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 5,
+    galleryPick: [0, 3, 6],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How long does the drive from Banjara Hills to Neodent Nampally take?",
+        answer:
+          "From Road No. 1 it is about 5.5 km. Expect 15–22 minutes by car or auto in the late morning and 28–40 minutes around 6 PM, as Khairatabad and Lakdikapul get congested.",
+      },
+      {
+        question: "Which Metro station should I use from Banjara Hills?",
+        answer:
+          "Irrum Manzil or Khairatabad on the Red Line, a short auto ride from Road No. 1. From Khairatabad, Nampally is three stops towards LB Nagar. Leave by Gate C at Nampally and walk about 230 metres to the clinic.",
+      },
+      {
+        question: "Is Mehdipatnam closer than Nampally for me in Banjara Hills?",
+        answer:
+          "For most of Banjara Hills, yes. Mehdipatnam is about 4 km from Road No. 1, but it is open only from 4:00 PM to 8:00 PM. Nampally is about 5.5 km away and open from 10:30 AM to 5:00 PM. Call +91 90305 98081 and the team will help you choose.",
+      },
+      {
+        question: "Does Neodent have a branch in Banjara Hills?",
+        answer:
+          "No. Neodent has two clinics, in Nampally and in Mehdipatnam, and patients from Banjara Hills visit one of them.",
+      },
+      {
+        question: "What is the best time to travel from Banjara Hills to avoid traffic?",
+        answer:
+          "Between about 10:30 AM and 1:00 PM the road through Khairatabad and Lakdikapul moves best. Morning office hours and the 5–8 PM period are the slowest.",
+      },
+      {
+        question: "Can I come for a smile design consultation from Banjara Hills?",
+        answer:
+          "Yes. Smile design and cosmetic dentistry are offered at the Nampally clinic. Call +91 90305 98081 or message the WhatsApp number, +91 81437 01230, to arrange a consultation.",
+      },
+      {
+        question: "Which dental treatments are available near Banjara Hills?",
+        answer:
+          "Patients from Banjara Hills are seen at Neodent's Nampally clinic, about 5.5 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["himayat-nagar", "basheer-bagh", "abids"],
+    published: true,
+    factsVerifiedOn: "2026-12-19",
+    signedOffOn: "2026-12-19",
+  },
+
+  "santosh-nagar": {
+    slug: "santosh-nagar",
+    areaName: "Santosh Nagar",
+    primaryClinicSlug: "nampally",
+    secondaryClinicSlug: "mehdipatnam",
+    seo: {
+      title: "Dental Hospital Near Santosh Nagar, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Santosh Nagar: Neodent Nampally, 8.5 km away. Root canal, implants, dentures, braces. Mon-Sat 10:30 AM-5 PM. +91 90305 98081.",
+    },
+    h1: "Dental Hospital Near Santosh Nagar, Hyderabad",
+    heroLede:
+      "Neodent's Nampally clinic is about 8.5 km from Santosh Nagar, reached through Malakpet and Koti or by the Metro Red Line from Malakpet. Here are the route, the options and the hours.",
+    localIntro: {
+      title: "Planning the trip from Santosh Nagar.",
+      paragraphs: [
+        "Santosh Nagar is on the south-eastern side of the city, and we will be direct about the distance: it is about 8.5 km to our Nampally clinic. Neodent has no clinic in Santosh Nagar. The Nampally clinic, in the Medwin Hospital Complex at Raghav Ratna Towers on Chirag Ali Lane, is the closest one that is open through the day, so it is worth planning the trip rather than making it on impulse.",
+        "Most patients travel along the Saidabad, Malakpet and Chaderghat corridor, where traffic eases noticeably before noon. The Metro is the steadiest option: get to Malakpet station, ride four stops on the Red Line to Nampally and walk the final few minutes. If you are bringing an older relative, an auto booked for the full journey is gentler than changing vehicles.",
+        "Because the trip takes real time, it helps to combine visits. Ask the team whether your consultation, X-ray and first treatment can be arranged on one day, and whether a follow-up can be a short one. Complete and partial dentures, implants, root canal treatment and full mouth rehabilitation all involve more than one sitting, and the clinic can lay out the plan when you call.",
+      ],
+    },
+    directions: {
+      startingPoint: "Santosh Nagar, towards Saidabad",
+      route: [
+        "From Santosh Nagar, head north through Saidabad towards Malakpet X Roads.",
+        "From Malakpet X Roads, continue north-west on NH-65 towards Chaderghat.",
+        "Cross the Musi River on Chaderghat Bridge and continue onto Koti / Bank Street.",
+        "Follow the main road to Abids GPO Circle, then go west onto Chapel Road and turn into Chirag Ali Lane to Metro Pillar #A1270, outside Raghav Ratna Towers and the Medwin Hospital Complex.",
+      ],
+      finalApproach: nampallyFinalApproach,
+      travelTimes: [
+        { label: "Car or auto", value: "about 22–30 min at 11 AM, 38–50 min at 6 PM (about 8.5 km)" },
+        { label: "Two-wheeler", value: "about 18–24 min at 11 AM, 30–40 min at 6 PM" },
+        { label: "Metro (Red Line)", value: "about 35–45 min including the auto ride to Malakpet station" },
+      ],
+      landmarks: [
+        {
+          name: "Saidabad",
+          detail: "The main road north of Santosh Nagar. Follow it towards Malakpet.",
+        },
+        {
+          name: "Malakpet X Roads and Malakpet Metro Station",
+          detail: "The junction where you either join the Metro or carry on towards Chaderghat.",
+        },
+        {
+          name: "Chaderghat Bridge",
+          detail: "The Musi River crossing on the way to Koti.",
+        },
+        {
+          name: "Abids GPO Circle",
+          detail: "Go west onto Chapel Road here for the last 850 metres.",
+        },
+        {
+          name: "Medwin Hospital Complex and Metro Pillar #A1270",
+          detail: "The clinic is inside the Medwin Hospital Complex on Chirag Ali Lane.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Metro (steadiest)",
+          detail:
+            "Take an auto to Malakpet Metro Station, board the Red Line towards Miyapur and ride 4 stops with no change (MG Bus Station, Osmania Medical College, Gandhi Bhavan, Nampally). Leave Nampally Metro Station by Gate C and walk about 230 m to the Medwin Hospital Complex.",
+        },
+        {
+          label: "Bus",
+          detail:
+            "TSRTC buses run from the Saidabad side through Malakpet and Chaderghat to Koti and Abids. Get down at Abids GPO and take an auto for the last 850 metres.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Drivers know \"Medwin Hospital, Chirag Ali Lane, via Malakpet, Koti and Abids\".",
+        },
+      ],
+      parking: nampallyParking,
+      accessibility: nampallyAccessibility,
+    },
+    eveningRoute: {
+      route: "Santosh Nagar → Malakpet → Nampally → Masab Tank → Humayun Nagar",
+      distance: "about 13 km",
+      time: "about 40–55 min by auto or car",
+    },
+    localInfo: {
+      commonTreatments: [
+        "complete and partial dentures",
+        "dental implants",
+        "root canal treatment",
+        "extractions",
+        "full mouth rehabilitation",
+      ],
+      patientNote:
+        "Patients from Santosh Nagar and the Saidabad side usually plan one longer visit and combine consultation, X-ray and treatment.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 3,
+    galleryPick: [0, 4, 2],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How far is Neodent Nampally from Santosh Nagar?",
+        answer:
+          "About 8.5 km by road through Saidabad, Malakpet, Chaderghat and Koti. Allow 22–30 minutes by car or auto in the late morning, and up to 50 minutes around 6 PM.",
+      },
+      {
+        question: "Should I use the Metro from Santosh Nagar?",
+        answer:
+          "It is the most predictable option. Take an auto to Malakpet Metro Station, then ride the Red Line for 4 stops to Nampally. Allow 35–45 minutes in total.",
+      },
+      {
+        question: "Does Neodent have a clinic near Santosh Nagar?",
+        answer:
+          "No. Neodent has two clinics, in Nampally and in Mehdipatnam. Patients from Santosh Nagar are served by the Nampally clinic.",
+      },
+      {
+        question: "Can I fit my consultation and X-ray into one trip from Santosh Nagar?",
+        answer:
+          "Usually, yes. A consultation and an X-ray can often be done on the same day, and some treatments can begin straight away, which saves a second long journey. Call +91 90305 98081 before you travel so the team can plan your visit.",
+      },
+      {
+        question: "Is there help for elderly patients travelling from Santosh Nagar?",
+        answer:
+          "Yes. The street entrance is at ground level, but the treatment rooms are up a staircase. Call before arriving so the team can arrange ground-level assistance, and use an auto that can stop at the Chirag Ali Lane entrance.",
+      },
+      {
+        question: "Which Neodent clinic is open later in the day?",
+        answer:
+          "The Mehdipatnam clinic is open from 4:00 PM to 8:00 PM, Monday to Saturday. From Santosh Nagar it is a longer trip, about 13 km, so confirm your slot by phone first.",
+      },
+      {
+        question: "Which dental treatments are available near Santosh Nagar?",
+        answer:
+          "Patients from Santosh Nagar are seen at Neodent's Nampally clinic, about 8.5 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["malakpet", "abids", "afzalgunj"],
+    published: true,
+    factsVerifiedOn: "2026-12-19",
+    signedOffOn: "2026-12-19",
+  },
+
+  afzalgunj: {
+    slug: "afzalgunj",
+    areaName: "Afzalgunj",
+    primaryClinicSlug: "nampally",
+    secondaryClinicSlug: "mehdipatnam",
+    seo: {
+      title: "Dental Hospital Near Afzalgunj, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Afzalgunj: Neodent Nampally, 3 km away. Root canal, implants, dentures, braces. Mon-Sat 10:30 AM-5 PM. +91 90305 98081.",
+    },
+    h1: "Dental Hospital Near Afzalgunj, Hyderabad",
+    heroLede:
+      "Neodent's Nampally clinic is about 3 km from Afzalgunj, a short auto ride via MJ Market and Abids, or three Metro stops from MG Bus Station. Here are the route, the landmarks and the hours.",
+    localIntro: {
+      title: "Dental care within reach of Afzalgunj.",
+      paragraphs: [
+        "If you work or trade in Afzalgunj (also written Afzal Gunj), the closest Neodent clinic is Nampally, about 3 km away. There is no Neodent clinic in Afzalgunj itself. The Nampally clinic is in the Medwin Hospital Complex at Raghav Ratna Towers on Chirag Ali Lane, and this page shows how to reach it from the Afzalgunj side of the Musi.",
+        "Shops and offices in this part of the city keep long hours, and few people can leave a counter for half a day. Nampally is open from 10:30 AM to 5:00 PM, Monday to Saturday, so a quick appointment between customers is realistic. The MG Bus Station Metro stop is about a kilometre from Afzalgunj Circle, and from there it is three stops on the Red Line to Nampally, which avoids the MJ Market and Abids traffic completely.",
+        "Patients here often ask about a toothache that has been left too long, replacing missing teeth, or a root canal to save a tooth. The team at Nampally can examine you, explain the options and give a clear idea of cost and number of visits before anything starts. Call ahead to find the quietest time of day, and read the treatment pages on this site if you want to prepare questions.",
+      ],
+    },
+    directions: {
+      startingPoint: "Afzalgunj Circle, near Osmania General Hospital",
+      route: [
+        "From Afzalgunj Circle, head north past Osmania General Hospital towards Mozamjahi Market (MJ Market).",
+        "At MJ Market, continue north on the main road towards Abids.",
+        "At Abids GPO Circle, go straight ahead and west onto Chapel Road.",
+        "Turn onto Chirag Ali Lane and go about 250 metres to Metro Pillar #A1270, outside Raghav Ratna Towers and the Medwin Hospital Complex.",
+      ],
+      finalApproach: nampallyFinalApproach,
+      travelTimes: [
+        { label: "Car or auto", value: "about 10–15 min at 11 AM, 20–28 min at 6 PM (about 3 km)" },
+        { label: "Two-wheeler", value: "about 8–12 min at 11 AM, 15–22 min at 6 PM" },
+        { label: "Metro (Red Line)", value: "about 18–25 min including the walk to MG Bus Station" },
+      ],
+      landmarks: [
+        {
+          name: "Afzalgunj Circle and Osmania General Hospital",
+          detail: "The starting point. Head north with the hospital on your route.",
+        },
+        {
+          name: "Mozamjahi Market (MJ Market)",
+          detail: "The landmark market junction between Afzalgunj and Abids. Keep heading north.",
+        },
+        {
+          name: "Abids GPO Circle",
+          detail: "Go straight across, heading west onto Chapel Road.",
+        },
+        {
+          name: "Medwin Hospital Complex and Metro Pillar #A1270",
+          detail: "The clinic is inside the Medwin Hospital Complex on Chirag Ali Lane.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Metro",
+          detail:
+            "Walk about 1 km to MG Bus Station, board the Red Line towards Miyapur and ride 3 stops (Osmania Medical College, Gandhi Bhavan, Nampally). Leave Nampally Metro Station by Gate C and walk about 230 m to the Medwin Hospital Complex.",
+        },
+        {
+          label: "Bus",
+          detail:
+            "TSRTC buses from the Afzalgunj and MG Bus Station side run via MJ Market to Abids. Get down at Abids GPO and walk or take an auto along Chapel Road.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Drivers know \"Medwin Hospital, Chirag Ali Lane, via MJ Market and Abids\".",
+        },
+      ],
+      parking: nampallyParking,
+      accessibility: nampallyAccessibility,
+    },
+    eveningRoute: {
+      route: "Afzalgunj → MJ Market → Nampally → Masab Tank → Humayun Nagar",
+      distance: "about 8 km",
+      time: "about 25–35 min by auto or car",
+    },
+    localInfo: {
+      commonTreatments: [
+        "root canal treatment",
+        "extractions",
+        "complete and partial dentures",
+        "dental implants",
+        "scaling and polishing",
+      ],
+      patientNote:
+        "Traders and shop staff from around Afzalgunj and Osmania General Hospital tend to book short daytime visits.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 6,
+    galleryPick: [1, 3, 5],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How do I get from Afzalgunj to Neodent Nampally?",
+        answer:
+          "Go north from Afzalgunj Circle past MJ Market to Abids GPO Circle, then west on Chapel Road into Chirag Ali Lane. It is about 3 km, or 10–15 minutes by auto in the late morning.",
+      },
+      {
+        question: "Is the Metro quicker than an auto from Afzalgunj?",
+        answer:
+          "At busy times, usually yes. MG Bus Station is about 1 km away and Nampally is three stops from there, so you avoid the MJ Market and Abids traffic. In quiet hours an auto is similar.",
+      },
+      {
+        question: "Can I visit during a work break from a shop in Afzalgunj?",
+        answer:
+          "Yes. Nampally is open from 10:30 AM to 5:00 PM, Monday to Saturday. Call +91 90305 98081 before you leave so the team can keep your waiting time short.",
+      },
+      {
+        question: "Is there a Neodent clinic in Afzalgunj?",
+        answer:
+          "No. Neodent has two clinics, in Nampally and in Mehdipatnam. Patients from Afzalgunj are served by the Nampally clinic, about 3 km away.",
+      },
+      {
+        question: "Where can I get daytime dental help for a sudden toothache near Afzalgunj?",
+        answer:
+          "Call the Nampally clinic on +91 90305 98081 and describe the pain. It is about 10–15 minutes from Afzalgunj by auto, and the team will tell you whether to come in straight away or at the next available time.",
+      },
+      {
+        question: "Is the Mehdipatnam clinic a good option from Afzalgunj in the evening?",
+        answer:
+          "It is open from 4:00 PM to 8:00 PM, Monday to Saturday, and is about 8 km from Afzalgunj, around 25–35 minutes by auto or car. Call to confirm a slot before travelling.",
+      },
+      {
+        question: "Which dental treatments are available near Afzalgunj?",
+        answer:
+          "Patients from Afzalgunj are seen at Neodent's Nampally clinic, about 3 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["abids", "malakpet", "santosh-nagar"],
+    published: true,
+    factsVerifiedOn: "2026-12-19",
+    signedOffOn: "2026-12-19",
   },
 };
 

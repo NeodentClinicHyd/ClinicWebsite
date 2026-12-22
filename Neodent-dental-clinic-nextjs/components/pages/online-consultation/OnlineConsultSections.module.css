@@ -1,0 +1,629 @@
+/* Online consultation body sections. Values come from the page wrapper
+   (OnlineConsultPage.module.css) and the global palette. Each pattern is
+   copied from a page that already uses it:
+     eyebrow, title, lede   DoctorsLeadership (line eyebrow, serif title)
+     red italic accent      DoctorsHeader / treatment SectionHeader
+     fact strip             DoctorsFacts
+     paper card + red dash  root-canal Signs (.pairCard)
+     soft red strip         root-canal Signs (.strip)
+     charcoal card          root-canal Overview (.terms, 56px corner)
+     red timeline           root-canal Visit (dots on a red rule)
+     FAQ items              root-canal Faq
+   Band rhythm: dark header, ivory facts + concerns, beige scope, dark
+   steps, ivory FAQ, beige branches, dark closing. */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: var(--doc-pad-y) 0;
+}
+.ivory {
+  --oc-muted: rgba(38, 48, 51, 0.8);
+  background: var(--neodent-ivory);
+  color: var(--neodent-ink);
+}
+.beige {
+  --oc-muted: rgba(38, 48, 51, 0.82);
+  background: #ece7dc;
+  color: var(--neodent-ink);
+}
+.dark {
+  --oc-muted: var(--doc-ivory-muted);
+  overflow: hidden;
+  overflow: clip;
+  color: var(--neodent-ivory);
+  background-color: var(--doc-dark-top);
+  background-image: linear-gradient(180deg, var(--doc-dark-top) 0%, var(--doc-dark-bottom) 100%);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: var(--doc-container);
+  margin: 0 auto;
+}
+
+/* ---- Section heading ---- */
+.head {
+  max-width: 760px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #b5121a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--neodent-red);
+}
+.dark .eyebrow {
+  color: rgba(248, 246, 239, 0.78);
+  font-weight: 600;
+}
+.title {
+  margin: 12px 0 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.title > span {
+  display: block;
+}
+.accent {
+  color: var(--neodent-red);
+  font-style: italic;
+}
+.plainAccent {
+  color: inherit;
+}
+.lede {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  color: var(--oc-muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.inline {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--neodent-red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.inline:hover {
+  text-decoration-thickness: 2px;
+}
+.inline:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---- S1 fact strip (DoctorsFacts) ---- */
+.factsBand {
+  background: var(--neodent-ivory);
+  padding: clamp(14px, 2vw, 24px) 0 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: #f6f3ec;
+  border: 1px solid rgba(38, 48, 51, 0.1);
+  border-radius: var(--doc-radius);
+  box-shadow: 0 8px 28px rgba(22, 28, 30, 0.06);
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 20px clamp(16px, 2.4vw, 36px);
+  background: #f6f3ec;
+}
+.fact + .fact {
+  border-left: 1px solid rgba(38, 48, 51, 0.1);
+}
+.factValue {
+  color: #242628;
+  font-family: var(--app-font-serif);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.factLabel {
+  color: rgba(36, 38, 40, 0.74);
+  font-size: 14px;
+  line-height: 1.35;
+}
+/* The strip already separates the header from the first chapter. */
+.factsBand + .section {
+  padding-top: clamp(56px, 6vw, 88px);
+}
+
+/* ---- S2 concerns: paper cards with the red dash ---- */
+.concerns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 16px);
+  margin: clamp(28px, 3.6vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.concern {
+  min-width: 0;
+  padding: 24px 22px 24px;
+  border: 1px solid rgba(38, 48, 51, 0.12);
+  border-radius: 20px;
+  background: var(--neodent-surface);
+  transition: border-color 180ms ease;
+}
+.concern::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: var(--neodent-red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .concern:hover {
+    border-color: rgba(38, 48, 51, 0.28);
+  }
+}
+.concernTitle {
+  margin: 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(21px, 1.9vw, 24px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.concernText {
+  margin: 10px 0 0;
+  color: rgba(38, 48, 51, 0.86);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---- S3 scope: paper card + charcoal card ---- */
+.scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+.scopeCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+}
+.scopeOnline {
+  border: 1px solid rgba(38, 48, 51, 0.12);
+  border-radius: 20px;
+  background: var(--neodent-surface);
+}
+.scopeOnline::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: var(--neodent-red);
+}
+.scopeVisit {
+  border-radius: 4px 56px 4px 4px;
+  background: var(--neodent-charcoal);
+  color: #fff;
+}
+.scopeTitle {
+  margin: 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+.scopeList {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.scopeList li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.scopeList li svg {
+  margin-top: 2px;
+}
+.iconOk {
+  color: var(--neodent-red-dark);
+}
+/* Red dash bullets, as the "Terms you may hear" card. */
+.dashList li {
+  color: rgba(255, 255, 255, 0.9);
+}
+.dashList li::before {
+  content: "";
+  width: 10px;
+  height: 2px;
+  margin-top: 11px;
+  background: var(--neodent-red);
+}
+.scopeLink {
+  margin: auto 0 0;
+  padding-top: 24px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+}
+.scopeVisit .inline {
+  color: #fff;
+}
+.scopeVisit .inline:focus-visible {
+  outline-color: #fff;
+}
+
+/* Soft red strip with the red dash (root-canal Signs). */
+.emergency {
+  position: relative;
+  margin-top: clamp(16px, 2vw, 24px);
+  padding: 22px clamp(22px, 3vw, 32px) 22px calc(clamp(22px, 3vw, 32px) + 36px);
+  border-radius: 16px;
+  background: var(--neodent-red-soft);
+  color: var(--neodent-ink);
+}
+.emergency::before {
+  content: "";
+  position: absolute;
+  left: clamp(22px, 3vw, 32px);
+  top: 34px;
+  width: 22px;
+  height: 2px;
+  background: var(--neodent-red);
+}
+.emergency p {
+  margin: 0;
+  max-width: 92ch;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.emergency strong {
+  font-weight: 700;
+}
+
+/* ---- S4 steps: the red timeline ----
+   Desktop: a red rule across the top with a dot per step and the
+   oversized chapter numbers. Below 1024 px: the same rule runs down the
+   left edge, as on the root-canal visit timeline. */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2.2vw, 32px);
+  margin: clamp(36px, 4.4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--neodent-red) 0%, rgba(215, 25, 32, 0.25) 100%);
+}
+.step {
+  position: relative;
+  min-width: 0;
+  padding-top: 36px;
+}
+.stepDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--neodent-red);
+  box-shadow: 0 0 0 5px rgba(215, 25, 32, 0.18);
+}
+.stepNo {
+  display: block;
+  color: var(--neodent-red);
+  font-family: var(--app-font-serif);
+  font-size: clamp(44px, 4.2vw, 60px);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stepTitle {
+  margin: 16px 0 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(20px, 1.7vw, 23px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.stepText {
+  margin: 10px 0 0;
+  color: var(--oc-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.stepsAction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: clamp(36px, 4vw, 52px);
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--doc-glass-line);
+}
+.noteDark {
+  margin: 0;
+  color: rgba(248, 246, 239, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- S5 FAQ (root-canal Faq items) ---- */
+.faqWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.faqAside {
+  position: sticky;
+  top: calc(var(--nav-height-desktop, 80px) + 32px);
+}
+.faq {
+  display: grid;
+  gap: 12px;
+}
+.faqItem {
+  border: 1px solid rgba(38, 48, 51, 0.12);
+  border-radius: 16px;
+  background: var(--neodent-surface);
+  transition: border-color 180ms ease;
+}
+.faqItem:hover {
+  border-color: rgba(38, 48, 51, 0.28);
+}
+.faqItem[open] {
+  border-color: rgba(215, 25, 32, 0.4);
+}
+.faqQ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.faqQ::-webkit-details-marker {
+  display: none;
+}
+.faqQ:focus-visible {
+  outline: 2px solid var(--neodent-ink);
+  outline-offset: 2px;
+}
+.faqQText {
+  margin: 0;
+  font-family: var(--app-font-serif);
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.faqIcon {
+  flex: none;
+  color: var(--neodent-red);
+  transition: transform 200ms ease;
+}
+.faqItem[open] .faqIcon {
+  transform: rotate(180deg);
+}
+.faqA {
+  margin: 0;
+  padding: 0 24px 22px;
+  color: rgba(38, 48, 51, 0.88);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---- S6 branches ---- */
+.branches {
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+/* ---- S7 closing ---- */
+.closing {
+  max-width: 760px;
+  text-align: center;
+}
+.closing .title {
+  font-size: clamp(2.15rem, 4.2vw, 3.6rem);
+}
+.closingText {
+  margin: 18px auto 0;
+  max-width: 52ch;
+  color: var(--oc-muted);
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.closingActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 0 14px;
+}
+.callDark {
+  min-height: 52px;
+  border-color: rgba(248, 246, 239, 0.45);
+  color: rgba(248, 246, 239, 0.92);
+}
+.callDark:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(248, 246, 239, 0.75);
+  color: var(--neodent-surface);
+}
+.callDark:focus-visible {
+  outline: 2px solid var(--neodent-ivory);
+  outline-offset: 3px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1023px) {
+  .concerns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .faqWrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faqAside {
+    position: static;
+  }
+
+  /* Vertical timeline. */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-left: 40px;
+  }
+  .steps::before {
+    top: 8px;
+    bottom: 8px;
+    left: 6px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--neodent-red) 0%, rgba(215, 25, 32, 0.25) 100%);
+  }
+  .step {
+    padding-top: 0;
+  }
+  .stepDot {
+    top: 8px;
+    left: -40px;
+  }
+  .stepNo {
+    font-size: 40px;
+  }
+  .stepTitle {
+    margin-top: 10px;
+  }
+  .stepText {
+    max-width: 56ch;
+  }
+}
+@media (max-width: 767px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fact {
+    min-height: 0;
+    padding: 18px 20px 20px;
+  }
+  .fact:nth-child(odd) {
+    border-left: 0;
+  }
+  .fact:nth-child(n + 3) {
+    border-top: 1px solid rgba(38, 48, 51, 0.1);
+  }
+  .concerns,
+  .scope {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .concern {
+    padding: 20px 18px;
+  }
+  .concern::before {
+    margin-bottom: 14px;
+  }
+  .scopeCard {
+    padding: 24px 20px;
+  }
+  .scopeVisit {
+    border-radius: 4px 40px 4px 4px;
+  }
+  .emergency {
+    padding: 20px;
+    border-radius: 14px;
+  }
+  .emergency::before {
+    position: static;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .faqQ {
+    padding: 16px 18px;
+  }
+  .faqA {
+    padding: 0 18px 18px;
+  }
+  .stepsAction,
+  .closingActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stepsAction :global(.button),
+  .closingActions :global(.button) {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .fact {
+    padding: 16px 16px 18px;
+  }
+  .factValue {
+    font-size: 24px;
+  }
+  .factLabel {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concern,
+  .faqItem,
+  .faqIcon {
+    transition: none;
+  }
+}

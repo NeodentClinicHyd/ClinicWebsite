@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import neodentMark from "@/public/assets/neodent-mark.png";
 
 /**
@@ -28,7 +29,7 @@ export function BrandLockup({
   testId: string;
 }) {
   return (
-    <a className="brand" href="/" onClick={onClick} data-testid={testId}>
+    <Link className="brand" href="/" onClick={onClick} data-testid={testId}>
       <span className="brand-mark">
         <Image src={neodentMark} alt="" width={40} height={40} priority />
       </span>
@@ -36,6 +37,6 @@ export function BrandLockup({
         <span className="brand-word-name">Neodent</span>
         <span className="brand-word-sub">Dental Hospital</span>
       </span>
-    </a>
+    </Link>
   );
 }

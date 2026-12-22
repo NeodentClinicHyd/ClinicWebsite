@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Video } from "lucide-react";
 import styles from "./ClinicalLeadership.module.css";
 import { Reveal } from "@/components/motion/Reveal";
 import {
@@ -9,6 +9,7 @@ import {
   homepageSpecialists,
   type ClinicalTeamMember,
 } from "@/lib/clinical-team";
+import { ONLINE_CONSULT_PATH } from "@/lib/site-data";
 
 /* ------------------------------------------------------------------
    Home: "A steady hand. A human approach." (reference Part 6.5)
@@ -41,6 +42,9 @@ const MIFTAH_PROFILE = "/doctors/dr-miftah-ur-rahman";
 function fullName(member: ClinicalTeamMember) {
   return member.nameLines.join(" ");
 }
+
+/** The specialist who gives online consultations (Dr. Safoora Talha). */
+const onlineDoctor = homepageSpecialists.find((member) => member.consultsOnline);
 
 /** Frame width per breakpoint; the cut-out's `sizes` is scaled by its
     crop width so zoomed files are fetched at the size they render. */
@@ -268,16 +272,61 @@ export function ClinicalLeadership({
         >
           {homepageSpecialists.map((member) => (
             <li className={styles.member} key={member.id}>
-              <Portrait member={member} frame={MEMBER_FRAME} />
+              <div className={styles.memberPhoto}>
+                <Portrait member={member} frame={MEMBER_FRAME} />
+                {member.consultsOnline && (
+                  <span className={styles.onlineTag}>
+                    <span className={styles.onlineDot} aria-hidden="true" />
+                    Online
+                    <span className={styles.srOnly}> video consultations</span>
+                  </span>
+                )}
+              </div>
               <h4 className={styles.memberName}>{fullName(member)}</h4>
               <p className={styles.memberDetail}>
                 {member.detailLines.map((line, index) => (
                   <span key={line}>{index > 0 && <br />}{line}</span>
                 ))}
               </p>
+              {member.consultsOnline && (
+                <Link
+                  className={`${styles.profileLink} ${styles.memberOnline}`}
+                  href={ONLINE_CONSULT_PATH}
+                  data-testid={`link-online-consult-${member.id}`}
+                >
+                  Consults online<span className={styles.srOnly}>: book a video consultation with {fullName(member)}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              )}
             </li>
           ))}
         </Reveal>
+        {onlineDoctor && (
+          /* Online consultation callout (owner, Dec 2026): under the
+             team row, so the leadership layout above is untouched. */
+          <Reveal className={styles.online}>
+            <span className={styles.onlineIcon} aria-hidden="true">
+              <Video size={22} />
+            </span>
+            <div className={styles.onlineCopy}>
+              <p className={styles.onlineKicker}>Online video consultation</p>
+              <p className={styles.onlineTitle}>
+                Can&apos;t visit? {fullName(onlineDoctor)} consults online.
+              </p>
+              <p className={styles.onlineText}>
+                A video call with a BDS, Cosmetic Dental Surgeon for advice and
+                suggested medicine, from home. Fee and times are shared on WhatsApp.
+              </p>
+            </div>
+            <Link
+              className={`button ${styles.onlineCta}`}
+              href={ONLINE_CONSULT_PATH}
+              data-testid="link-home-online-consult"
+            >
+              Book online consultation <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </Reveal>
+        )}
         </>
         )}
       </div>

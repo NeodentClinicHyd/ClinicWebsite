@@ -1,0 +1,44 @@
+/* /online-dental-consultation page wrapper. The custom properties use
+   the --doc-* names so the shared dark-band layers (DoctorsBackdrop)
+   read the same values as on /doctors. Band rhythm: dark header ->
+   light concerns -> surface scope -> dark steps -> light FAQ -> surface
+   branches -> dark closing -> footer. */
+
+.page {
+  --doc-glow-x: calc(50% + min(290px, 23vw));
+  --doc-glow-y: 50%;
+  --doc-glow-a: 0.3;
+  --doc-glow-rx: min(460px, 36vw);
+  --doc-glow-ry: 72%;
+  --doc-glow2-a: 0.12;
+  --doc-pattern-o: 0.125;
+  --doc-pattern-size: 420px;
+  --doc-pattern-rx: min(345px, 26vw);
+  --doc-pattern-ry: 86%;
+
+  --doc-pad-y: clamp(64px, 7vw, 104px);
+  --doc-container: min(1180px, calc(100% - 48px));
+  --doc-radius: 0.35rem;
+  --doc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --doc-dark-top: var(--neodent-charcoal);
+  --doc-dark-bottom: #0f1315;
+  --doc-glass: rgba(16, 21, 23, 0.72);
+  --doc-glass-line: rgba(255, 255, 255, 0.12);
+  --doc-ivory-muted: rgba(248, 246, 239, 0.78);
+
+  /* WhatsApp green, darkened so white text passes 4.5:1. */
+  --oc-wa: #0e7a43;
+  --oc-wa-hover: #0b6738;
+}
+
+@media (max-width: 1023px) {
+  .page {
+    --doc-glow-x: 50%;
+    --doc-glow-y: 78%;
+    --doc-glow-rx: min(420px, 90vw);
+    --doc-pattern-rx: min(420px, 92vw);
+    --doc-pattern-ry: 46%;
+    --doc-container: min(100% - 32px, 640px);
+  }
+}
