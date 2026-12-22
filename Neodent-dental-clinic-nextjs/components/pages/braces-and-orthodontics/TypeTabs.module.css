@@ -69,6 +69,51 @@
   letter-spacing: -0.005em;
 }
 
+/* ---- Doctor-recommended highlight ---- */
+/* The recommended tab keeps a red outline even when not selected, and a
+   badge sits on its top edge. The same badge sits above the panel heading. */
+.tab {
+  position: relative;
+}
+.tabRecommended {
+  border-color: rgba(215, 25, 32, 0.75);
+  border-top-color: var(--neodent-red);
+  box-shadow: 0 0 0 1px rgba(215, 25, 32, 0.35), 0 10px 28px -14px rgba(215, 25, 32, 0.55);
+}
+.tabRecommended:hover {
+  border-color: var(--neodent-red);
+}
+.tabRecommended[aria-selected="true"] {
+  border-color: var(--neodent-red);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 3px 10px 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--neodent-red-dark);
+  border-radius: 999px;
+}
+.tabBadge {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  transform: translateY(-55%);
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+/* Room above the first row for the badge on the tab edge. */
+.tabs {
+  padding-top: 12px;
+}
+
 /* ---- Photograph ---- */
 .photo {
   position: relative;
@@ -291,7 +336,14 @@
     --cap-photo: var(--brc-cap-type-photo-m, 30dvh);
   }
   .tabs {
-    gap: 10px;
+    gap: 14px 10px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px 2px 6px;
+  }
+  .tabBadge {
+    right: 10px;
   }
   .tab {
     gap: 10px;

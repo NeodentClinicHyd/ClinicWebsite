@@ -200,6 +200,8 @@ export type BraceType = {
   id: BraceTypeId;
   slot: PhotoSlotId;
   name: string;
+  /* Optional highlight badge, shown on the tab and in the panel. */
+  recommended?: string;
   image: { src: string; alt: string; ready: boolean };
   summary: string;
   whatItIs: string;
@@ -266,6 +268,8 @@ export const BRACE_TYPES: BraceType[] = [
     id: "self-ligating-braces",
     slot: "BT3",
     name: "Self-ligating braces",
+    /* Requested by the dentist: highlight as the doctors' recommended braces. */
+    recommended: "Doctor recommended",
     image: {
       src: `${TYPES_IMAGE_DIR}/self-ligating-braces-1200.webp`,
       alt: "Illustrative close-up of teeth fitted with self-ligating braces",

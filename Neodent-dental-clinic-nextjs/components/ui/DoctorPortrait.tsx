@@ -29,12 +29,15 @@ export function DoctorPortrait({
   frame = [[null, "240px"]],
   alt,
   className,
+  eager = false,
 }: {
   member: ClinicalTeamMember;
   frame?: FrameSizes;
   /** Overrides member.alt where a page keeps its own approved alt text. */
   alt?: string;
   className?: string;
+  /** Above-the-fold portrait (a page header): load at once, high priority. */
+  eager?: boolean;
 }) {
   const name = member.nameLines.join(" ");
   const cls = className ? `${styles.frame} ${className}` : styles.frame;
@@ -61,6 +64,7 @@ export function DoctorPortrait({
         height={crop.file[1]}
         sizes={scaledSizes(frame, crop.width / 100)}
         style={{ width: `${crop.width}%`, left: `${crop.left}%`, top: `${crop.top}%` }}
+        {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
       />
     </div>
   );

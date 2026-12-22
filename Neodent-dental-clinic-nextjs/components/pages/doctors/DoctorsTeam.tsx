@@ -1,6 +1,9 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { DoctorPortrait, type FrameSizes } from "@/components/ui/DoctorPortrait";
 import { homepageSpecialists } from "@/lib/clinical-team";
+import { ONLINE_CONSULT_PATH } from "@/lib/site-data";
 import { DOCTORS_TEAM_HEADING } from "@/lib/pages/doctors-content";
 import { DoctorsBackdrop } from "./DoctorsBackdrop";
 import { DoctorsTeamTrack } from "./DoctorsTeamTrack";
@@ -12,8 +15,9 @@ import styles from "./DoctorsTeam.module.css";
    lib/clinical-team.ts (names, details, portraits and crops are never
    retyped). Card: portrait on the shared 4:5 charcoal frame (the
    monogram plate where there is no portrait), name as h3, the detail
-   lines under it. One list: no grouping by specialty, no clinic tabs,
-   no links (none of these doctors has a profile page).
+   lines under it. One list: no grouping by specialty, no clinic tabs.
+   The only link is "Consults online" on a member with consultsOnline
+   (to the online consultation page); none has a profile page.
    ------------------------------------------------------------------ */
 
 const MEMBER_FRAME: FrameSizes = [
@@ -59,6 +63,17 @@ export function DoctorsTeam() {
                     </span>
                   ))}
                 </p>
+                {member.consultsOnline && (
+                  <Link
+                    className={styles.onlineLink}
+                    href={ONLINE_CONSULT_PATH}
+                    data-testid={`link-online-consult-${member.id}`}
+                  >
+                    Consults online
+                    <span className={styles.vh}>: book a video consultation with {names[index]}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </li>
           ))}

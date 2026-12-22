@@ -318,6 +318,29 @@ button {
   justify-content: space-between;
   gap: 32px;
 }
+/* Narrow desktops: seven nav items (with "Online Consultation") need
+   tighter spacing so "Talk to Neodent" stays on one line. */
+.nav .nav-inner > .button {
+  white-space: nowrap;
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  .nav-inner {
+    gap: 20px;
+  }
+  .nav-links {
+    gap: 12px;
+  }
+  .nav .nav-inner > .button {
+    padding: 0 16px;
+  }
+}
+/* 901 to 1023px: no room for the button as well. It goes to /contact,
+   which the "Contact" link in the row already covers. */
+@media (min-width: 901px) and (max-width: 1023px) {
+  .nav .nav-inner > .button {
+    display: none;
+  }
+}
 /* Brand lockup (navbar + footer).
    The image is the extracted symbol only -- see BrandLockup.tsx -- so the
    wordmark below carries the name and nothing competes with it. The symbol
@@ -395,6 +418,7 @@ button {
   opacity: 0.82;
   transition: opacity 0.22s ease;
   position: relative;
+  white-space: nowrap;
 }
 .nav-links > a:hover,
 .nav-group-trigger:hover {

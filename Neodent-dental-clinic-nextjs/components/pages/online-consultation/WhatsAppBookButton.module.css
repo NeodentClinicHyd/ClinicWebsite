@@ -1,0 +1,49 @@
+.whatsapp {
+  min-height: 52px;
+  padding: 0 24px;
+  background: var(--oc-wa, #0e7a43);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(14, 122, 67, 0.28);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.whatsapp:hover {
+  background: var(--oc-wa-hover, #0b6738);
+  box-shadow: 0 8px 22px rgba(14, 122, 67, 0.34);
+}
+.whatsapp:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .whatsapp:hover {
+    transform: translateY(-2px);
+  }
+}
+.whatsapp:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp {
+    transition: none;
+  }
+  .whatsapp:hover,
+  .whatsapp:active {
+    transform: none;
+  }
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

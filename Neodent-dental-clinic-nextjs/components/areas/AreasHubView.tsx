@@ -41,18 +41,27 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
   const heroPortrait = heroPhoto.height > heroPhoto.width;
 
   /* One photo per card, never the hero's, and only one of the two street
-     views (frontage and entrance look alike side by side). */
+     views (frontage and entrance look alike side by side). With more areas
+     than photos, a card falls back to the least-used photo that is still
+     not the hero's, so repeats are spread out instead of stacking up. */
   const used = new Set<number>([HERO_PHOTO_INDEX]);
+  const uses = new Map<number, number>();
   const cardPhoto = new Map<AreaSlug, number>();
   for (const area of areas) {
+    const fallback = NAMPALLY_SPACES_IMAGES.map((_, index) => index)
+      .filter((index) => index !== HERO_PHOTO_INDEX)
+      .sort((a, b) => (uses.get(a) ?? 0) - (uses.get(b) ?? 0))[0];
     const pick =
       [area.heroPhoto, ...area.galleryPick].find(
         (index) =>
           NAMPALLY_SPACES_IMAGES[index] &&
           !used.has(index) &&
           !(STREET_VIEWS.includes(index) && STREET_VIEWS.some((v) => used.has(v))),
-      ) ?? area.heroPhoto;
+      ) ??
+      fallback ??
+      area.heroPhoto;
     used.add(pick);
+    uses.set(pick, (uses.get(pick) ?? 0) + 1);
     cardPhoto.set(area.slug, pick);
   }
 

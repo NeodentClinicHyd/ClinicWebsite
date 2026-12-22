@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site-data";
+import { ONLINE_CONSULT_PATH, SITE_URL } from "@/lib/site-data";
 import { clinicLocationSlugs } from "@/lib/clinic-data";
 import { publishedAreaSlugs } from "@/lib/area-data";
 
@@ -93,6 +93,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/doctors/dr-miftah-ur-rahman`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}${ONLINE_CONSULT_PATH}`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,

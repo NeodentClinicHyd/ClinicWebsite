@@ -46,8 +46,11 @@ const navigationGroups = [
 ] as const;
 
 const primaryLinks = navItems.filter((item) =>
-  ["Home", "About", "Contact"].includes(item.label),
+  ["Home", "About", "Online Consultation", "Contact"].includes(item.label),
 );
+
+/** "Online Consultation" -> "online-consultation" (test ids). */
+const navTestId = (label: string) => `link-nav-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
 function pathIsCurrent(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -76,10 +79,15 @@ export function Navbar({ overHero = false }: NavbarProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  /* Close the menus when the route changes. Adjusted during render (React's
+     "storing information from previous renders" pattern) instead of in an
+     effect, so there is no extra render with the old menu still open. */
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (pathname !== menuPathname) {
+    setMenuPathname(pathname);
     setMenuOpen(false);
     setOpenGroup(null);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const closeOnOutsidePointer = (event: PointerEvent) => {
@@ -145,7 +153,7 @@ export function Navbar({ overHero = false }: NavbarProps) {
               href={item.href}
               className={pathIsCurrent(pathname, item.href) ? "active" : ""}
               aria-current={pathIsCurrent(pathname, item.href) ? "page" : undefined}
-              data-testid={`link-nav-${item.label.toLowerCase()}`}
+              data-testid={navTestId(item.label)}
             >
               {item.label}
             </Link>
@@ -214,7 +222,7 @@ export function Navbar({ overHero = false }: NavbarProps) {
               href={item.href}
               className={pathIsCurrent(pathname, item.href) ? "active" : ""}
               aria-current={pathIsCurrent(pathname, item.href) ? "page" : undefined}
-              data-testid={`link-nav-${item.label.toLowerCase()}`}
+              data-testid={navTestId(item.label)}
             >
               {item.label}
             </Link>

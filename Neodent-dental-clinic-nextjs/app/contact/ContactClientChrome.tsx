@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,6 +12,7 @@ import { useReveal } from "@/components/clinic/useReveal";
 import shared from "@/components/clinic/ClinicShared.module.css";
 import choose from "@/components/clinic/ChooseClinic.module.css";
 import {
+  ONLINE_CONSULT_PATH,
   clinicGalleryImages,
   ctaPhone,
   ctaTelPhone,
@@ -135,6 +137,17 @@ export function ContactClientChrome() {
                   Send an enquiry
                 </AppButton>
               </div>
+              <p className={styles.onlineLine}>
+                Can&apos;t visit?{" "}
+                <Link
+                  href={ONLINE_CONSULT_PATH}
+                  className={styles.onlineLink}
+                  data-testid="link-contact-online-consult"
+                >
+                  Book an online video consultation with Dr. Safoora Talha
+                </Link>
+                .
+              </p>
             </div>
 
             <figure className={styles.visual}>
