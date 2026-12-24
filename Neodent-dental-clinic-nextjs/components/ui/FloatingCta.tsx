@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import {
   ONLINE_CONSULT_PATH,
-  onlineConsultWhatsappPhone,
   onlineConsultWhatsappUrl,
   whatsappPhone,
   whatsappUrl,
@@ -12,14 +11,14 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 /* Sitewide floating WhatsApp button (mounted once in app/layout.tsx).
    On the online consultation page it opens the online-consultation chat
-   (+91 9246348485, with its own message), so every WhatsApp button on
+   (+91 8143701230, with its own message), so every WhatsApp button on
    that page goes to the same number. Every other page keeps the
    general WhatsApp line. */
 export function FloatingCta() {
   const pathname = usePathname();
   const online = pathname === ONLINE_CONSULT_PATH;
   const href = online ? onlineConsultWhatsappUrl : whatsappUrl;
-  const number = online ? onlineConsultWhatsappPhone : whatsappPhone;
+  const number = whatsappPhone;
 
   return (
     <div className="floating-cta" aria-label="Neodent contact actions">

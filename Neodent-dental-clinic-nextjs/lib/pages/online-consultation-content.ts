@@ -5,6 +5,7 @@ import {
   ESTABLISHED_YEAR,
   ctaPhone,
   onlineConsultWhatsappUrl,
+  whatsappPhone,
   yearsSinceEstablished,
 } from "@/lib/site-data";
 import { clinicalTeam, type ClinicalTeamMember } from "@/lib/clinical-team";
@@ -24,8 +25,8 @@ import {
      consultation on a normal video call. No video app is named.
    - She examines on camera, advises and may suggest medicine. Treatment
      is never done online: she refers the patient to a branch.
-   - WhatsApp (+91 9246348485) is the primary action; the same number
-     is shown for calls.
+   - WhatsApp (+91 8143701230) is the primary action; calls use
+     +91 9246348485.
    - Fee and timings are NOT confirmed. They are "shared on WhatsApp".
      Do not add a price, duration or hours here (or in the JSON-LD)
      until the clinic confirms them.
@@ -43,7 +44,7 @@ export const META_DESCRIPTION =
    result; WhatsApp cuts the description at about 80 characters. */
 export const SHARE_TITLE = "Online Dental Consultation with Dr. Safoora Talha | Neodent";
 export const SHARE_DESCRIPTION =
-  "Talk to a dentist on a video call from home. Book on WhatsApp: +91 9246348485.";
+  "Talk to a dentist on a video call from home. Book on WhatsApp: +91 8143701230.";
 
 export const BREADCRUMBS = [
   { name: "Home", path: "/" },
@@ -222,7 +223,7 @@ export const FAQ_HEADING = {
 export const ONLINE_CONSULT_FAQ = [
   {
     question: "Can I consult a dentist online in Hyderabad?",
-    answer: `Yes. Neodent Dental Hospital offers online video consultations with ${DOCTOR_NAME}, ${DOCTOR_QUALIFICATION}, ${DOCTOR_TITLE}. Book on WhatsApp at ${ctaPhone}. You can consult from anywhere, and if you need treatment you can visit our Mehdipatnam or Nampally branch in Hyderabad.`,
+    answer: `Yes. Neodent Dental Hospital offers online video consultations with ${DOCTOR_NAME}, ${DOCTOR_QUALIFICATION}, ${DOCTOR_TITLE}. Book on WhatsApp at ${whatsappPhone}. You can consult from anywhere, and if you need treatment you can visit our Mehdipatnam or Nampally branch in Hyderabad.`,
   },
   {
     question: "Who will I speak to on the video call?",

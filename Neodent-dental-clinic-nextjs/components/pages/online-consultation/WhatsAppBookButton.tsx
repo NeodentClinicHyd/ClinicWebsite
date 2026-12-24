@@ -2,7 +2,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { onlineConsultWhatsappUrl } from "@/lib/site-data";
 import styles from "./WhatsAppBookButton.module.css";
 
-/* The page's primary action: opens WhatsApp (+91 9246348485) with the
+/* The page's primary action: opens WhatsApp (+91 8143701230) with the
    online-consultation message pre-filled. A plain <a> (not AppButton),
    because it opens a new tab and AppButton has no target/rel props. */
 export function WhatsAppBookButton({
