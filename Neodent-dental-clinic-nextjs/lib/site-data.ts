@@ -98,15 +98,17 @@ export const ctaTelPhone = "tel:+919246348485";
 
 /* ------------------------------------------------------------------
    Online dental consultation (Dr. Safoora Talha, video call). Owner
-   brief, Dec 2026: WhatsApp is the primary action. The page DISPLAYS the
-   CTA number (+91 9246348485), but the WhatsApp link opens a chat with
-   +91 8143701230 (same as `whatsappUrl`). Used by the
+   brief, Dec 2026: WhatsApp is the primary action. Every call and
+   WhatsApp number on this page is +91 8143701230 (same as
+   `whatsappUrl`), NOT the sitewide CTA number. Used by the
    /online-dental-consultation page and, on that page only, by the
-   floating WhatsApp button and the mobile bar. Fee and timings are not
-   confirmed, so the message asks for them instead of stating them.
+   floating WhatsApp button, the mobile bar and the footer call link.
+   Fee and timings are not confirmed, so the message asks for them
+   instead of stating them.
    ------------------------------------------------------------------ */
 export const ONLINE_CONSULT_PATH = "/online-dental-consultation";
-export const onlineConsultWhatsappPhone = ctaPhone;
+export const onlineConsultPhone = whatsappPhone;
+export const onlineConsultTelPhone = "tel:+918143701230";
 export const onlineConsultWhatsappMessage =
   "Hello Neodent Dental Hospital, I would like to book an online video consultation with Dr. Safoora Talha. Please share the available times and the consultation fee.";
 export const onlineConsultWhatsappUrl = `https://wa.me/918143701230?text=${encodeURIComponent(onlineConsultWhatsappMessage)}`;

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
 import { BranchCards } from "@/components/ui/BranchCards";
 import { DoctorsBackdrop } from "@/components/pages/doctors/DoctorsBackdrop";
-import { ctaPhone, ctaTelPhone } from "@/lib/site-data";
+import { onlineConsultPhone, onlineConsultTelPhone } from "@/lib/site-data";
 import {
   CLOSING,
   CONCERNS,
@@ -140,8 +140,8 @@ export function OnlineConsultScope() {
         >
           <p>
             <strong>{EMERGENCY_NOTE.title}</strong> {EMERGENCY_NOTE.text}{" "}
-            <a href={ctaTelPhone} className={styles.inline}>
-              Call {ctaPhone}
+            <a href={onlineConsultTelPhone} className={styles.inline}>
+              Call {onlineConsultPhone}
             </a>
             .
           </p>
@@ -239,11 +239,11 @@ export function OnlineConsultClosing() {
           <WhatsAppBookButton testId="link-online-consult-whatsapp-closing" />
           <a
             className={`button button-ghost ${styles.callDark}`}
-            href={ctaTelPhone}
+            href={onlineConsultTelPhone}
             data-testid="link-online-consult-call-closing"
           >
             <Phone size={16} aria-hidden="true" />
-            Call {ctaPhone}
+            Call {onlineConsultPhone}
           </a>
         </div>
         <p className={styles.noteDark}>{FEE_NOTE}</p>

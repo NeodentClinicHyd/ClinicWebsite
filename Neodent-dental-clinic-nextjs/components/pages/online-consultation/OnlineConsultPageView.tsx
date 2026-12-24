@@ -1,7 +1,11 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCtaButtons } from "@/components/ui/MobileCtaButtons";
-import { onlineConsultWhatsappUrl } from "@/lib/site-data";
+import {
+  onlineConsultPhone,
+  onlineConsultTelPhone,
+  onlineConsultWhatsappUrl,
+} from "@/lib/site-data";
 import { OnlineConsultHeader } from "./OnlineConsultHeader";
 import {
   OnlineConsultClosing,
@@ -36,9 +40,12 @@ export function OnlineConsultPageView() {
         <OnlineConsultVisit />
         <OnlineConsultClosing />
       </main>
-      <Footer />
+      <Footer callPhone={onlineConsultPhone} callTel={onlineConsultTelPhone} />
       <div className="mobile-bar">
-        <MobileCtaButtons whatsappHref={onlineConsultWhatsappUrl} />
+        <MobileCtaButtons
+          whatsappHref={onlineConsultWhatsappUrl}
+          callHref={onlineConsultTelPhone}
+        />
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import {
   SITE_NAME,
   SITE_URL,
   ESTABLISHED_YEAR,
-  ctaPhone,
+  onlineConsultPhone,
   onlineConsultWhatsappUrl,
   whatsappPhone,
   yearsSinceEstablished,
@@ -25,8 +25,7 @@ import {
      consultation on a normal video call. No video app is named.
    - She examines on camera, advises and may suggest medicine. Treatment
      is never done online: she refers the patient to a branch.
-   - WhatsApp (+91 8143701230) is the primary action; calls use
-     +91 9246348485.
+   - WhatsApp and calls both use +91 8143701230 on this page.
    - Fee and timings are NOT confirmed. They are "shared on WhatsApp".
      Do not add a price, duration or hours here (or in the JSON-LD)
      until the clinic confirms them.
@@ -192,7 +191,7 @@ export const STEPS_HEADING = {
 export const STEPS = [
   {
     title: "Message us on WhatsApp",
-    text: `Tap the WhatsApp button and send the message that opens. You can also call ${ctaPhone}.`,
+    text: `Tap the WhatsApp button and send the message that opens. You can also call ${onlineConsultPhone}.`,
   },
   {
     title: "Describe your concern",
@@ -332,7 +331,7 @@ export function onlineConsultJsonLd() {
         serviceUrl: onlineConsultWhatsappUrl,
         servicePhone: {
           "@type": "ContactPoint",
-          telephone: "+91-9246348485",
+          telephone: "+91-8143701230",
           contactType: "Online dental consultation booking",
           areaServed: "IN",
         },
