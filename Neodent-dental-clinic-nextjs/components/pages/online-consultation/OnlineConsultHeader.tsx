@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { DoctorPortrait, type FrameSizes } from "@/components/ui/DoctorPortrait";
 import { DoctorsBackdrop } from "@/components/pages/doctors/DoctorsBackdrop";
-import { SITE_NAME, ctaPhone, ctaTelPhone } from "@/lib/site-data";
+import { SITE_NAME, onlineConsultPhone, onlineConsultTelPhone } from "@/lib/site-data";
 import {
   BREADCRUMBS,
   CONSULTING_DOCTOR,
@@ -70,11 +70,11 @@ export function OnlineConsultHeader() {
             <WhatsAppBookButton testId="link-online-consult-whatsapp-header" />
             <a
               className={`button button-ghost ${styles.call}`}
-              href={ctaTelPhone}
+              href={onlineConsultTelPhone}
               data-testid="link-online-consult-call-header"
             >
               <Phone size={16} aria-hidden="true" />
-              Call {ctaPhone}
+              Call {onlineConsultPhone}
             </a>
           </div>
           <p className={`${styles.note} ${styles.in4}`}>{FEE_NOTE}</p>

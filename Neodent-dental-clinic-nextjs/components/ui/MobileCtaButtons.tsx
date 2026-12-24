@@ -8,17 +8,19 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
    data-hidden, the treatments hub's ref) is unchanged. `whatsappHref`
    lets a page point WhatsApp at its own chat (the online consultation
    page uses onlineConsultWhatsappUrl); every other page keeps the
-   default. */
+   default. `callHref` does the same for the Call button. */
 export function MobileCtaButtons({
   whatsappHref = whatsappUrl,
+  callHref = ctaTelPhone,
 }: {
   whatsappHref?: string;
+  callHref?: string;
 } = {}) {
   return (
     <>
       <a
         className="button button-primary"
-        href={ctaTelPhone}
+        href={callHref}
         data-testid="link-mobile-bar-call"
       >
         <Phone size={16} aria-hidden="true" /> Call

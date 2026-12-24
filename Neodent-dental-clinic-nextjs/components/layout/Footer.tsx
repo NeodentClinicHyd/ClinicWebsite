@@ -108,7 +108,13 @@ const branches: Branch[] = [
   },
 ];
 
-export function Footer() {
+export function Footer({
+  callPhone = ctaPhone,
+  callTel = ctaTelPhone,
+}: {
+  callPhone?: string;
+  callTel?: string;
+} = {}) {
   const { openPreferences } = useCookieConsent();
 
   return (
@@ -185,12 +191,12 @@ export function Footer() {
           <div className={styles.contactCol}>
             <h2 className={styles.colLabel}>Contact</h2>
             <a
-              href={ctaTelPhone}
+              href={callTel}
               className={styles.contactCall}
               data-testid="link-footer-call-neodent"
             >
               <span>Call Neodent</span>
-              {ctaPhone}
+              {callPhone}
             </a>
             <Link
               href={navHref("Contact")}
