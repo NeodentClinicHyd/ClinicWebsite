@@ -92,6 +92,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/doctors/dr-siraj-ur-rahman`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/doctors/dr-miftah-ur-rahman`,
       lastModified,
       changeFrequency: "monthly",

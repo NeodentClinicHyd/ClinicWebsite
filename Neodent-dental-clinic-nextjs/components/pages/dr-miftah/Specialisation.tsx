@@ -232,7 +232,7 @@ export function Specialisation() {
       <div className={styles.container}>
         <SectionHead
           tone="dark"
-          eyebrow="03 / SPECIALISATION"
+          eyebrow="SPECIALISATION"
           id="miftah-spec-title"
           title="Where his work goes deepest."
           lede="Four areas where his specialist training is most directly applied."
@@ -248,9 +248,6 @@ export function Specialisation() {
               data-spec-card
             >
               <div className={styles.cardTop}>
-                <span className={styles.number} aria-hidden="true">
-                  {card.number}
-                </span>
                 <div className={styles.figure} aria-hidden="true">
                   {SPEC_FIGURES[card.figure]}
                 </div>

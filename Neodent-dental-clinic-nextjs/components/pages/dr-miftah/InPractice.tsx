@@ -29,7 +29,7 @@ export function InPractice() {
           <SectionHead
             tone="dark"
             className={styles.head}
-            eyebrow="07 / IN PRACTICE"
+            eyebrow="IN PRACTICE"
             id="miftah-practice-title"
             title="See the work behind the treatment."
             lede={<>Real clinical films from Dr. Miftah&rsquo;s work at Neodent.</>}
@@ -37,7 +37,7 @@ export function InPractice() {
           <div className={styles.reel}>
             <Reveal className={styles.reelRule} aria-hidden="true">
               <span>Clinical films</span>
-              <span>01 &mdash; {String(PRACTICE_FILMS.length).padStart(2, "0")}</span>
+              <span>Three short films</span>
             </Reveal>
             <div ref={reelsRef}>
               <Reveal as="ul" className={styles.films} stagger={100} data-swipe>
@@ -45,7 +45,6 @@ export function InPractice() {
                   <li className={styles.film} key={film.item.src}>
                     <FilmCard
                       tone="dark"
-                      number={String(index + 1).padStart(2, "0")}
                       poster={film.poster}
                       alt={film.posterAlt}
                       meta="Dr. Md. Miftah Ur Rahman · Neodent"
@@ -69,7 +68,7 @@ export function InPractice() {
             </div>
             <Reveal className={styles.footer}>
               <span>Clinical work &middot; Neodent Hyderabad</span>
-              <span>{String(PRACTICE_FILMS.length).padStart(2, "0")} films</span>
+              <span>{PRACTICE_FILMS.length} films</span>
             </Reveal>
           </div>
         </div>

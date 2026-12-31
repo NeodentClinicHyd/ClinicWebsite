@@ -18,7 +18,7 @@ export function ProfileIndex() {
         <div className={styles.grid}>
           <div className={styles.head}>
             <Reveal as="p" className={styles.eyebrow}>
-              01 / PROFILE INDEX
+              PROFILE INDEX
             </Reveal>
             <Reveal as="h2" id="miftah-index-title" className={styles.title} delay={80}>
               The record, in brief.

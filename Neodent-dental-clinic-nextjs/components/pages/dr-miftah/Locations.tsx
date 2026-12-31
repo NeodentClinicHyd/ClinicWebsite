@@ -19,7 +19,7 @@ import { SwipeDots } from "./SwipeDots";
 import styles from "./Locations.module.css";
 
 /* ------------------------------------------------------------------
-   10 Where to find him (patterns P5 and P9). Light band. Two branch
+   Where to find him (patterns P5 and P9). Light band. Two branch
    cards side by side from 768 px. Each: the exterior photograph, the
    interior photograph overlapping its lower corner, the address, the
    phone (tel link), "Directions" and (new) the opening hours, read from
@@ -31,7 +31,7 @@ import styles from "./Locations.module.css";
 const BRANCHES = [
   {
     id: "mehdipatnam",
-    label: "01 / MEHDIPATNAM \u2014 HYDERABAD",
+    label: "MEHDIPATNAM \u2014 HYDERABAD",
     address:
       "10-3-14B/11/1, near Masjid-e-Azizia, Humayun Nagar, Royal Colony, Mehdipatnam, Hyderabad, Telangana 500006",
     phone,
@@ -43,7 +43,7 @@ const BRANCHES = [
       width: 4032,
       height: 3024,
       alt: "Neodent Dental Hospital Mehdipatnam \u2014 exterior of the clinic on Humayun Nagar Road, Hyderabad",
-      label: "01 / MEHDIPATNAM \u00b7 EXTERIOR",
+      label: "MEHDIPATNAM \u00b7 EXTERIOR",
     },
     secondary: {
       src: "/assets/neodent-clinic-mehdipatnam/Neodent dental hospital mehdipatnam interior of clinic.jpeg",
@@ -55,7 +55,7 @@ const BRANCHES = [
   },
   {
     id: "nampally",
-    label: "02 / NAMPALLY \u2014 HYDERABAD",
+    label: "NAMPALLY \u2014 HYDERABAD",
     address:
       "Medwin Hospital Complex, Pillar #A1270, Raghav Ratna Towers, Chirag Ali Lane, Mahesh Nagar Colony, Nampally, Hyderabad, Telangana 500001",
     phone: nampallyPhone,
@@ -67,7 +67,7 @@ const BRANCHES = [
       width: 1280,
       height: 960,
       alt: "Neodent Dental Hospital Nampally \u2014 street frontage and signage at the Medwin Hospital Complex, Hyderabad",
-      label: "02 / NAMPALLY \u00b7 EXTERIOR",
+      label: "NAMPALLY \u00b7 EXTERIOR",
     },
     secondary: {
       src: "/assets/neodent-clinic-nampally/Neodent dental hospital - nampally Interior.jpg",
@@ -123,7 +123,7 @@ export function Locations() {
     <section className={styles.section} aria-labelledby="miftah-locations-title">
       <div className={styles.container}>
         <SectionHead
-          eyebrow="10 / WHERE TO FIND HIM"
+          eyebrow="WHERE TO FIND HIM"
           id="miftah-locations-title"
           title="Two doors. One standard of care."
           lede={

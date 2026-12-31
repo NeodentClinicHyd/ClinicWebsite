@@ -268,7 +268,7 @@ export function LegacyStory() {
                   </p>
                 </div>
               </details>
-              <Link href="/about#founder" className={styles.profileLink}>
+              <Link href="/doctors/dr-siraj-ur-rahman" className={styles.profileLink}>
                 {founder.name}&apos;s full profile <span aria-hidden="true">→</span>
               </Link>
             </Reveal>

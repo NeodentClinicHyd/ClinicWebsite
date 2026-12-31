@@ -17,6 +17,9 @@ const PAGES = [
   { name: "miftah", path: "/doctors/dr-miftah-ur-rahman", portrait: false,
     above: "section[aria-labelledby='miftah-index-title']", below: "section[aria-labelledby='miftah-bio-title']",
     keepClear: ["section[aria-labelledby='miftah-index-title'] dl", "section[aria-labelledby='miftah-bio-title'] [class*='chapter']", "#miftah-bio-title"] },
+  { name: "siraj", path: "/doctors/dr-siraj-ur-rahman", portrait: false,
+    above: "section[aria-labelledby='siraj-index-title']", below: "section[aria-labelledby='siraj-bio-title']",
+    keepClear: ["section[aria-labelledby='siraj-index-title'] dl", "#siraj-bio-title"] },
 ];
 
 const fails = [], rows = [], notes = [];
@@ -60,7 +63,7 @@ const measure = (page, pg) => page.evaluate(({ SEL, above, below, keepClear }) =
   const nav = q(".nav"), cta = q(".floating-cta"), bar = q(".mobile-bar");
   const covers = (el) => { if (!el) return false; const b = el.getBoundingClientRect(); if (!b.width || getComputedStyle(el).display === "none") return false;
     const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!t && !el.contains(t) && card.contains(t); };
-  const sb = getComputedStyle(surface), fb = getComputedStyle(frame.querySelector("rect")), hb = getComputedStyle(seam, "::before");
+  const sb = getComputedStyle(surface), fb = frame.querySelector("rect") ? getComputedStyle(frame.querySelector("rect")) : {}, hb = getComputedStyle(seam, "::before");
   const copyRect = copy.getBoundingClientRect();
   const kids = [...copy.children, ...(foot ? [...foot.children] : [])].map(r);
   let hands = null, face = null, opaque = null;

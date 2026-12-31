@@ -37,6 +37,11 @@ const navigationGroups = [
     overview: "Our doctors",
     links: [
       {
+        id: "dr-siraj-ur-rahman",
+        label: "Dr. Mohd. Siraj Ur Rahman",
+        href: "/doctors/dr-siraj-ur-rahman",
+      },
+      {
         id: "dr-miftah-ur-rahman",
         label: "Dr. Md. Miftah Ur Rahman",
         href: "/doctors/dr-miftah-ur-rahman",

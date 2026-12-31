@@ -377,6 +377,27 @@
   margin-top: auto;
   padding-top: 6px;
 }
+/* With a fuller second route the cards differ a lot in height; keep each
+   card its own height instead of stretching the shorter one. */
+.whichGridTop {
+  align-items: start;
+}
+/* Fuller route to the secondary clinic (areas linked to both clinics). */
+.secondaryRoute {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--clinic-hairline);
+  font-size: 15px;
+}
+.secondaryRoute .subtitle {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.secondaryRoute .steps,
+.secondaryRoute .times,
+.secondaryRoute .landmarks {
+  margin-bottom: 12px;
+}
 
 /* ---- Photographs --------------------------------------------------- */
 .photos {
@@ -722,6 +743,23 @@
   .factGroup {
     padding: 0 16px;
     border-bottom: 1px solid rgba(38, 48, 51, 0.08);
+  }
+}
+/* Fewer than three fact cards (e.g. no parking or access details): the
+   cards share the full width instead of leaving empty columns. A single
+   card lays its own entries out side by side. */
+@media (min-width: 1024px) {
+  .factGridPair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .factGridSingle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 768px) {
+  .factGridSingle .factList {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px clamp(24px, 3vw, 40px);
   }
 }
 

@@ -38,7 +38,7 @@ import {
 } from "@/lib/area-data";
 import { clinicLocations } from "@/lib/clinic-data";
 import { enquiryClinicOptions } from "@/lib/enquiry-schema";
-import { NAMPALLY_SPACES_IMAGES } from "@/lib/pages/clinic-content";
+import { areaPhotos } from "@/lib/pages/clinic-content";
 import { founder, legacyStats, whatsappPhone, whatsappUrl } from "@/lib/site-data";
 import styles from "./AreaPageView.module.css";
 import { CollapseOnMobile } from "./CollapseOnMobile";
@@ -128,12 +128,19 @@ export function AreaPageView({ area }: { area: AreaPage }) {
   const draft = !isAreaPublished(area.slug);
   const d = area.directions;
   const hasRoute = d.route.length > 0;
+  /* Public transport, parking and access cards actually shown. Pages
+     without parking or access details (the Mehdipatnam areas) have fewer,
+     and the grid adapts so no empty columns are left. */
+  const factGroupCount = [d.publicTransport, d.parking, d.accessibility].filter(
+    (facts) => facts && facts.length > 0,
+  ).length;
 
-  const heroPhoto = NAMPALLY_SPACES_IMAGES[area.heroPhoto] ?? NAMPALLY_SPACES_IMAGES[0];
+  const photos = areaPhotos(area.primaryClinicSlug);
+  const heroPhoto = photos[area.heroPhoto] ?? photos[0];
   const heroPortrait = heroPhoto.height > heroPhoto.width;
   const gallery = area.galleryPick
-    .map((index) => NAMPALLY_SPACES_IMAGES[index])
-    .filter((image): image is (typeof NAMPALLY_SPACES_IMAGES)[number] => Boolean(image));
+    .map((index) => photos[index])
+    .filter((image): image is (typeof photos)[number] => Boolean(image));
 
   /* The H1 text stays exactly `area.h1`; only the area name is styled. */
   const nameAt = area.h1.indexOf(area.areaName);
@@ -176,7 +183,7 @@ export function AreaPageView({ area }: { area: AreaPage }) {
       heading: "Doctors and Neodent",
       Icon: UsersRound,
       links: [
-        { href: "/about#founder", label: founder.name },
+        { href: "/doctors/dr-siraj-ur-rahman", label: founder.name },
         ...(listedClinician ? [{ href: listedClinician.href, label: listedClinician.name }] : []),
         { href: "/doctors", label: "Our doctors" },
         { href: "/about", label: `About Neodent, since ${legacyStats.established}` },
@@ -452,7 +459,11 @@ export function AreaPageView({ area }: { area: AreaPage }) {
                   </Reveal>
                 </div>
 
-                <div className={styles.factGrid}>
+                <div
+                  className={`${styles.factGrid} ${
+                    factGroupCount === 1 ? styles.factGridSingle : factGroupCount === 2 ? styles.factGridPair : ""
+                  }`}
+                >
                   <CollapseOnMobile />
                   {(
                     [
@@ -516,7 +527,10 @@ export function AreaPageView({ area }: { area: AreaPage }) {
               <Reveal>
                 <Title id="which-title" lead="Which clinic to visit," accent="and when." />
               </Reveal>
-              <Reveal className={styles.whichGrid} stagger={100}>
+              <Reveal
+                className={`${styles.whichGrid} ${area.secondaryDirections ? styles.whichGridTop : ""}`}
+                stagger={100}
+              >
                 {[clinic, secondary].map((branch) => {
                   const isPrimary = branch.slug === clinic.slug;
                   return (
@@ -552,6 +566,41 @@ export function AreaPageView({ area }: { area: AreaPage }) {
                             {d.travelTimes[0].value}.
                           </span>
                         </p>
+                      )}
+                      {!isPrimary && area.secondaryDirections && (
+                        <div className={styles.secondaryRoute}>
+                          <h4 className={styles.subtitle}>
+                            Route to {branch.name} from {area.areaName}
+                          </h4>
+                          {area.secondaryDirections.startingPoint && (
+                            <p className={styles.start}>
+                              <strong>Starting point:</strong>{" "}
+                              {area.secondaryDirections.startingPoint}
+                            </p>
+                          )}
+                          <ol className={styles.steps}>
+                            {area.secondaryDirections.route.map((step) => (
+                              <li key={step}>{step}</li>
+                            ))}
+                          </ol>
+                          {area.secondaryDirections.travelTimes.length > 0 && (
+                            <ul className={styles.times} aria-label={`Travel times to ${branch.name}`}>
+                              {area.secondaryDirections.travelTimes.map((time) => (
+                                <li key={time.label}>
+                                  <strong>{time.label}:</strong> {time.value}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          <h4 className={styles.subtitle}>Landmarks on the way</h4>
+                          <ul className={styles.landmarks}>
+                            {area.secondaryDirections.landmarks.map((landmark) => (
+                              <li key={landmark.name}>
+                                <strong>{landmark.name}.</strong> {landmark.detail}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       )}
                       <div className={styles.branchLinks}>
                         <a href={branch.tel} className={styles.textLink}>
@@ -595,7 +644,7 @@ export function AreaPageView({ area }: { area: AreaPage }) {
                 </span>
               ))}
               . Choose a treatment to see what it involves. The upper arch implant case shown
-              first was treated at our {clinic.name} clinic, and the cards with photographs are
+              first was treated at our Nampally clinic, and the cards with photographs are
               real cases from our clinics.
             </>
           }

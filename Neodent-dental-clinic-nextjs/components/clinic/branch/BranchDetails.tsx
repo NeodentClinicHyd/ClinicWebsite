@@ -1,6 +1,6 @@
 import { MapPin, Phone, Star } from "lucide-react";
 import Link from "next/link";
-import { areaPages, publishedAreaSlugs } from "@/lib/area-data";
+import { areaClinicSlugs, areaPages, publishedAreaSlugs } from "@/lib/area-data";
 import { AppButton } from "@/components/ui/AppButton";
 import { Reveal } from "@/components/motion/Reveal";
 import type { ClinicLocation } from "@/lib/clinic-data";
@@ -22,10 +22,13 @@ import styles from "./BranchDetails.module.css";
 
 export function BranchDetails({ clinic }: { clinic: ClinicLocation }) {
   const content = branchContent[clinic.slug];
-  /* Published area pages that send patients to this clinic. */
+  /* Published area pages that send patients to this clinic (as primary,
+     or as an associated second clinic with its own route). */
   const servedAreas = publishedAreaSlugs()
     .map((slug) => areaPages[slug])
-    .filter((area) => area.primaryClinicSlug === clinic.slug);
+    .filter((area) => areaClinicSlugs(area).includes(clinic.slug));
+  /* Mention parking only when every linked page has parking details. */
+  const allHaveParking = servedAreas.every((area) => (area.directions.parking?.length ?? 0) > 0);
 
   return (
     <section
@@ -54,7 +57,10 @@ export function BranchDetails({ clinic }: { clinic: ClinicLocation }) {
                     <Link href={`/areas/${area.slug}`}>{area.areaName}</Link>
                   </span>
                 ))}
-                ? See the route, landmarks and parking for your area.
+                ?{" "}
+                {allHaveParking
+                  ? "See the route, landmarks and parking for your area."
+                  : "See the route and landmarks for your area."}
               </p>
             )}
           </Reveal>

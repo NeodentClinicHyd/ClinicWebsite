@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
 
+/* Usage: node scripts/verify-jsonld.mjs [route]
+   Reads the prerendered HTML of a doctor profile after `next build`.
+   Default route: /doctors/dr-miftah-ur-rahman. */
+const route = (process.argv[2] ?? "/doctors/dr-miftah-ur-rahman").replace(/^\/+/, "");
+console.log("route:", "/" + route);
 const html = readFileSync(
-  new URL("../.next/server/app/doctors/dr-miftah-ur-rahman.html", import.meta.url),
+  new URL(`../.next/server/app/${route}.html`, import.meta.url),
   "utf8",
 );
 

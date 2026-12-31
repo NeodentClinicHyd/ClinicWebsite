@@ -35,7 +35,7 @@ export function Biography() {
         <div className={styles.grid}>
           <div className={styles.copy}>
             <Reveal as="p" className={styles.eyebrow}>
-              02 / BIOGRAPHY
+              BIOGRAPHY
             </Reveal>
             <Reveal as="h2" id="miftah-bio-title" className={styles.title} delay={80}>
               A steady hand. A considered approach.
@@ -107,7 +107,7 @@ export function Biography() {
                     className={styles.image}
                     style={{ objectPosition: "50% 30%" }}
                   />
-                  <span className={styles.tag}>02 / In the operatory</span>
+                  <span className={styles.tag}>In the operatory</span>
                 </div>
                 <figcaption className={styles.caption}>
                   <b>Dr. Md. Miftah Ur Rahman</b>

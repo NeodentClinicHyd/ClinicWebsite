@@ -10,8 +10,10 @@ import styles from "./FullScope.module.css";
    4 + 3 flow (the second row grows to fill), each one whole link to its
    treatment page. "Care shaped around individual needs" is now the
    section's supporting line instead of an eighth, mostly empty cell.
-   The DOM order inside each link (number, icon, title, tags, link text)
-   is the old one, so the link text is unchanged; CSS places the parts.
+   The DOM order inside each link (icon, title, tags, link text) is the
+   old one, so the link text is unchanged; CSS places the parts. The
+   decorative "01"-"07" index is gone; `number` stays as the internal key
+   for SCOPE_ICONS.
    ------------------------------------------------------------------ */
 
 const SCOPE_ROWS = [
@@ -75,7 +77,7 @@ export function FullScope() {
     >
       <div className={styles.container}>
         <SectionHead
-          eyebrow="04 / FULL SCOPE"
+          eyebrow="FULL SCOPE"
           id="miftah-scope-title"
           title="Clinical care across key concerns."
           lede="Care shaped around individual needs"
@@ -83,9 +85,6 @@ export function FullScope() {
         <Reveal as="div" className={styles.grid} stagger={80}>
           {SCOPE_ROWS.map((row) => (
             <a className={styles.tile} key={row.number} href={row.href}>
-              <span className={styles.number} aria-hidden="true">
-                {row.number}
-              </span>
               <span className={styles.icon} aria-hidden="true">
                 {SCOPE_ICONS[row.number]}
               </span>

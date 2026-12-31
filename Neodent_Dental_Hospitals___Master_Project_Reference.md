@@ -100,7 +100,7 @@ The Research Pack could not verify any clinic detail from the brief. The owner t
 
 | Doctor | Details | Notes |
 | --- | --- | --- |
-| Dr. Mohd. Siraj Ur Rahman | Founder | Owner-approved spelling. The code has five variants; use only this one on new pages |
+| Dr. Mohd. Siraj Ur Rahman | Founder and Director. BDS, FCIP, MDS (Chennai). Prosthodontist and Implantologist. Professor, Osmania Government Dental College & Hospital. Dedicated page at `/doctors/dr-siraj-ur-rahman` (built 31 Dec 2026) | Owner-approved spelling. The code has five variants; use only this one on new pages |
 | Dr. Md. Miftah Ur Rahman | BDS, MDS, FICOI. Prosthodontist and Implantologist. Assistant Professor of Prosthodontics. Dedicated page at `/doctors/dr-miftah-ur-rahman` | Used on the doctor page. The owner types "Miftaur" in chat. Confirm one spelling |
 | Dr. Md. Muti Ur Rahman and Dr. Muqeet-ur-Rahman | Appear in the team section | Spellings and roles not confirmed. Do not name them on treatment pages |
 

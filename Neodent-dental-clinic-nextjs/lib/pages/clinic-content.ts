@@ -14,7 +14,15 @@
 import {
   clinicGalleryImages,
   legacyStats,
+  mehdipatnamDirectorOfficeImage,
+  mehdipatnamExteriorImage,
   mehdipatnamHours,
+  mehdipatnamInteriorImage,
+  mehdipatnamPatientLoungeImage,
+  mehdipatnamReceptionImage,
+  mehdipatnamTreatmentRoomOneImage,
+  mehdipatnamTreatmentRoomTwoImage,
+  mehdipatnamWaitingHallImage,
   nampallyExteriorImage,
   nampallyHours,
   nampallyInteriorImage,
@@ -22,6 +30,7 @@ import {
   phone,
   type ClinicGalleryImage,
 } from "@/lib/site-data";
+import type { ClinicLocationSlug } from "@/lib/clinic-data";
 
 /* ------------------------------------------------------------------
    "Spaces designed around care." -- Nampally photographs on this hub.
@@ -94,6 +103,38 @@ export const NAMPALLY_SPACES_IMAGES: readonly SpacesGalleryImage[] = [
     height: 769,
   },
 ];
+
+/* ------------------------------------------------------------------
+   Mehdipatnam photographs, sized the same way, for area pages whose
+   primary clinic is Mehdipatnam (/areas/[slug]). Alt text and labels
+   are reused unchanged from clinicGalleryImages; the pixel sizes were
+   read from the files with sharp on 2026-12-31.
+   ------------------------------------------------------------------ */
+function existingMehdipatnam(
+  src: string,
+  width: number,
+  height: number,
+): SpacesGalleryImage {
+  const image = clinicGalleryImages.find((item) => item.src === src);
+  if (!image) throw new Error(`Missing gallery image: ${src}`);
+  return { ...image, width, height };
+}
+
+export const MEHDIPATNAM_SPACES_IMAGES: readonly SpacesGalleryImage[] = [
+  existingMehdipatnam(mehdipatnamInteriorImage, 960, 1280),
+  existingMehdipatnam(mehdipatnamExteriorImage, 382, 510),
+  existingMehdipatnam(mehdipatnamReceptionImage, 4032, 3024),
+  existingMehdipatnam(mehdipatnamDirectorOfficeImage, 3024, 4032),
+  existingMehdipatnam(mehdipatnamTreatmentRoomOneImage, 4032, 3024),
+  existingMehdipatnam(mehdipatnamTreatmentRoomTwoImage, 3024, 4032),
+  existingMehdipatnam(mehdipatnamPatientLoungeImage, 1280, 1707),
+  existingMehdipatnam(mehdipatnamWaitingHallImage, 4032, 3024),
+];
+
+/** Photo set an area page indexes into (`heroPhoto`, `galleryPick`): its primary clinic's. */
+export function areaPhotos(slug: ClinicLocationSlug): readonly SpacesGalleryImage[] {
+  return slug === "mehdipatnam" ? MEHDIPATNAM_SPACES_IMAGES : NAMPALLY_SPACES_IMAGES;
+}
 
 /** "4:00 PM – 8:00 PM" -> "4:00 PM to 8:00 PM" */
 const spoken = (hours: string) => hours.replace(/\s*[-\u2013]\s*/, " to ");

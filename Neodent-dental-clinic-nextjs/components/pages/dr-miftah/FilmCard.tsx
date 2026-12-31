@@ -17,8 +17,6 @@ import styles from "./FilmCard.module.css";
    ------------------------------------------------------------------ */
 
 export interface FilmCardProps {
-  /** Display index, e.g. "01". */
-  number: string;
   poster: string;
   alt: string;
   /** Small tracked metadata line above the title. */
@@ -37,7 +35,6 @@ export interface FilmCardProps {
 }
 
 export function FilmCard({
-  number,
   poster,
   alt,
   meta,
@@ -62,9 +59,6 @@ export function FilmCard({
       <span className={styles.frame}>
         <Image src={poster} alt={alt} fill sizes={sizes} className={styles.poster} />
         <span className={styles.scrim} aria-hidden="true" />
-        <span className={styles.index} aria-hidden="true">
-          {number}
-        </span>
         <span className={styles.play} aria-hidden="true">
           <Play size={14} />
         </span>

@@ -105,7 +105,7 @@ export const DOCTORS_LEADERS: readonly DoctorsLeader[] = [
     paragraph: [
       "Founded Neodent in Hyderabad in 1994 and continues to lead its clinical direction across Mehdipatnam and Nampally.",
     ],
-    // His data entry links to /about#founder; the home card shows "View profile".
+    // His data entry (lib/clinical-team.ts) links to /doctors/dr-siraj-ur-rahman.
     linkText: "View profile",
   },
   {

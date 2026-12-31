@@ -60,15 +60,9 @@
 .cardTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   min-height: 64px;
-}
-.number {
-  color: rgba(248, 246, 239, 0.7);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
 }
 .figure {
   display: block;
