@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AreaPageView } from "@/components/areas/AreaPageView";
 import { SITE_URL } from "@/lib/site-data";
 import { breadcrumbJsonLd, websiteJsonLd } from "@/lib/structured-data";
-import { getArea, isAreaPublished, visibleAreaSlugs } from "@/lib/area-data";
+import { areaClinicSlugs, getArea, isAreaPublished, visibleAreaSlugs } from "@/lib/area-data";
 import { clinicLocations } from "@/lib/clinic-data";
 
 type AreaRouteProps = {
@@ -57,9 +57,14 @@ export default async function AreaRoute({ params }: AreaRouteProps) {
   if (!area || !visibleAreaSlugs().includes(area.slug)) notFound();
 
   const canonicalUrl = `${SITE_URL}/areas/${area.slug}`;
-  /* The page is ABOUT the real clinic. It never defines a new Dentist or
-     LocalBusiness whose address is the area (strategy document, 17.3). */
+  /* The page is ABOUT the real clinic(s). It never defines a new Dentist or
+     LocalBusiness whose address is the area (strategy document, 17.3). An
+     area associated with both clinics is about both; the main entity stays
+     the primary clinic. */
   const clinicEntityId = `${SITE_URL}/clinic/${area.primaryClinicSlug}#clinic`;
+  const aboutIds = areaClinicSlugs(area).map((clinicSlug) => ({
+    "@id": `${SITE_URL}/clinic/${clinicSlug}#clinic`,
+  }));
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -76,7 +81,7 @@ export default async function AreaRoute({ params }: AreaRouteProps) {
       description: area.seo.description,
       inLanguage: "en-IN",
       isPartOf: { "@id": websiteJsonLd["@id"] },
-      about: { "@id": clinicEntityId },
+      about: aboutIds.length > 1 ? aboutIds : aboutIds[0],
       mainEntity: { "@id": clinicEntityId },
     },
     {

@@ -30,6 +30,10 @@ export const areaSlugs = [
   "banjara-hills",
   "santosh-nagar",
   "afzalgunj",
+  "masab-tank",
+  "shanti-nagar",
+  "khairatabad",
+  "tolichowki",
 ] as const;
 export type AreaSlug = (typeof areaSlugs)[number];
 
@@ -58,8 +62,16 @@ export type AreaDirections = {
   accessibility?: AreaFact[];
 };
 
-/** Route to the secondary clinic for patients who need its hours. */
+/** Route to the secondary clinic, for patients who need its hours. */
 export type AreaEveningRoute = { route: string; distance: string; time: string };
+
+/** Fuller route to the secondary clinic, shown in its "Which clinic" card. */
+export type AreaSecondaryDirections = {
+  startingPoint?: string;
+  route: string[];
+  travelTimes: { label: string; value: string }[];
+  landmarks: { name: string; detail: string }[];
+};
 
 export type AreaLocalInfo = {
   /** Treatments patients from this area most often come in for. */
@@ -82,10 +94,18 @@ export type AreaPage = {
   directions: AreaDirections;
   /** Shown with the secondary clinic in "Which clinic should you visit". */
   eveningRoute?: AreaEveningRoute;
+  /**
+   * Setting this makes the area count for BOTH clinics: the secondary
+   * clinic's branch page links to it, its Dentist JSON-LD lists it in
+   * `areaServed`, and the /areas hub lists it under both clinics. The
+   * page still gives full directions for the primary clinic only; this
+   * route appears in the secondary clinic's card.
+   */
+  secondaryDirections?: AreaSecondaryDirections;
   localInfo?: AreaLocalInfo;
-  /** Index into NAMPALLY_SPACES_IMAGES for the hero photo card. */
+  /** Index into the primary clinic's photo set (`areaPhotos()` in lib/pages/clinic-content.ts). */
   heroPhoto: number;
-  /** Indexes into NAMPALLY_SPACES_IMAGES for the photo band; each area shows a different set. */
+  /** Indexes into the primary clinic's photo set for the photo band; each area shows a different set. */
   galleryPick: number[];
   treatmentIds: readonly FeaturedTreatmentId[];
   faqs: AreaFaq[];
@@ -721,7 +741,7 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
       paragraphs: [
         "Banjara Hills is a large locality, and the journey to Neodent depends on where in it you start. Neodent does not have a clinic in Banjara Hills. The Nampally clinic, in the Medwin Hospital Complex at Raghav Ratna Towers on Chirag Ali Lane, is the one we suggest first, and the distances on this page are measured from Road No. 1 near the Taj Krishna.",
         "The road to Nampally runs east through Khairatabad and Lakdikapul, and it carries heavy traffic in the morning and evening. If you can plan a visit between mid-morning and early afternoon, the trip is far easier. The Metro Red Line is a sensible alternative: Khairatabad is three stops from Nampally, and the station exit is a short walk from the clinic.",
-        "Much of Banjara Hills is nearer to our Mehdipatnam clinic, about 4 km from Road No. 1, which opens from 4:00 PM to 8:00 PM and suits anyone who works until the evening. Call either clinic with your area and the time you are free, and the team will say which one is more convenient. Both offer implants, root canal treatment, braces, smile design, composite build-ups, scaling and full mouth rehabilitation.",
+        "Much of Banjara Hills is nearer to our Mehdipatnam clinic, about 3.5 km from Road No. 1 by way of Masab Tank, which opens from 4:00 PM to 8:00 PM and suits anyone who works until the evening. Call either clinic with your area and the time you are free, and the team will say which one is more convenient. Both offer implants, root canal treatment, braces, smile design, composite build-ups, scaling and full mouth rehabilitation.",
       ],
     },
     directions: {
@@ -777,8 +797,38 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
     },
     eveningRoute: {
       route: "Banjara Hills Road No. 1 → Masab Tank → Humayun Nagar",
-      distance: "about 4 km",
-      time: "about 12–20 min by auto or car",
+      distance: "about 3.5 km",
+      time: "about 10–15 min by auto or car at 4 PM",
+    },
+    /* Researched 2026-12-31 from OpenStreetMap (Nominatim, Overpass) and an
+       OSRM driving route: Taj Krishna to Royal Colony road, Humayun Nagar,
+       3.3 km. Peak times are estimates, not measured. */
+    secondaryDirections: {
+      startingPoint: "Banjara Hills Road No. 1, near the Taj Krishna",
+      route: [
+        "From the Taj Krishna, head south on Road No. 1 for about 1.5 km to Masab Tank.",
+        "At the foot of the Masab Tank flyover, turn right onto Masab Tank Road towards Mehdipatnam.",
+        "Stay on the main road past NMDC and Sarojini Devi Eye Hospital.",
+        "At Humayun Nagar junction, by Humayun Nagar Police Station, leave the main road for Royal Colony road and ask for Masjid-e-Azizia, the landmark in the clinic's address.",
+      ],
+      travelTimes: [
+        { label: "Car or auto", value: "about 10–15 min at 4 PM, 18–28 min at 7 PM (about 3.3 km)" },
+        { label: "Two-wheeler", value: "about 8–12 min at 4 PM, 14–20 min at 7 PM" },
+      ],
+      landmarks: [
+        {
+          name: "Masab Tank flyover",
+          detail: "Where Road No. 1 meets Masab Tank Road. Turn right here.",
+        },
+        {
+          name: "NMDC",
+          detail: "The NMDC offices stand where Masab Tank Road becomes the Mehdipatnam main road.",
+        },
+        {
+          name: "Sarojini Devi Eye Hospital and Humayun Nagar Police Station",
+          detail: "Both are at the Humayun Nagar end of the main road, just before you turn for Royal Colony.",
+        },
+      ],
     },
     localInfo: {
       commonTreatments: [
@@ -809,7 +859,7 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
       {
         question: "Is Mehdipatnam closer than Nampally for me in Banjara Hills?",
         answer:
-          "For most of Banjara Hills, yes. Mehdipatnam is about 4 km from Road No. 1, but it is open only from 4:00 PM to 8:00 PM. Nampally is about 5.5 km away and open from 10:30 AM to 5:00 PM. Call +91 90305 98081 and the team will help you choose.",
+          "For most of Banjara Hills, yes. Mehdipatnam is about 3.5 km from Road No. 1 by way of Masab Tank, but it is open only from 4:00 PM to 8:00 PM. Nampally is about 5.5 km away and open from 10:30 AM to 5:00 PM. Call +91 90305 98081 and the team will help you choose.",
       },
       {
         question: "Does Neodent have a branch in Banjara Hills?",
@@ -832,10 +882,10 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
           "Patients from Banjara Hills are seen at Neodent's Nampally clinic, about 5.5 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
       },
     ],
-    relatedAreaSlugs: ["himayat-nagar", "basheer-bagh", "abids"],
+    relatedAreaSlugs: ["himayat-nagar", "basheer-bagh", "abids", "masab-tank", "khairatabad"],
     published: true,
-    factsVerifiedOn: "2026-12-19",
-    signedOffOn: "2026-12-19",
+    factsVerifiedOn: "2026-12-31",
+    signedOffOn: "2026-12-31",
   },
 
   "santosh-nagar": {
@@ -1111,6 +1161,542 @@ export const areaPages: Record<AreaSlug, AreaPage> = {
     factsVerifiedOn: "2026-12-19",
     signedOffOn: "2026-12-19",
   },
+
+  /* ------------------------------------------------------------------
+     Mehdipatnam-primary areas. Researched 2026-12-31 from OpenStreetMap
+     (Nominatim, Overpass), OSRM driving routes, Wikipedia and existing
+     site facts; see docs/internal-pages/areas-<slug>/OWNERSHIP.md.
+     Nothing was measured on the ground and peak travel times are
+     estimates, so `travelTimesMeasuredOn` is not set. Arrival, parking
+     and accessibility details for the Mehdipatnam entrance are left out
+     until the clinic supplies them.
+     ------------------------------------------------------------------ */
+
+  "masab-tank": {
+    slug: "masab-tank",
+    areaName: "Masab Tank",
+    primaryClinicSlug: "mehdipatnam",
+    secondaryClinicSlug: "nampally",
+    seo: {
+      title: "Dental Hospital Near Masab Tank, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Masab Tank: Neodent Mehdipatnam, about 2 km away. Root canal, implants, braces, smile design. Mon-Sat 4 PM-8 PM. +91 90306 48393.",
+    },
+    h1: "Dental Hospital Near Masab Tank, Hyderabad",
+    heroLede:
+      "Neodent's Mehdipatnam clinic is about 2 km from Masab Tank, straight along Masab Tank Road past NMDC. Here is the route, the bus stop to get down at and when the Nampally clinic is the better choice.",
+    localIntro: {
+      title: "A short trip from Masab Tank.",
+      paragraphs: [
+        "Masab Tank takes its name from Maa Sahiba Tank, a lake dug in 1624 under the Qutb Shahi kings that has long since given way to homes, offices and the flyover. Neodent does not have a clinic in Masab Tank itself. The nearest one is our Mehdipatnam clinic in Humayun Nagar, at 10-3-14B/11/1 near Masjid-e-Azizia in Royal Colony, roughly 2 km from the Masab Tank bus stop. It is the clinic where Neodent began in 1994.",
+        "Getting there is simple. Masab Tank Road runs south-west past NMDC and becomes the main road into Mehdipatnam, so there are no tricky turns until Humayun Nagar junction. An auto from the Masab Tank side usually takes under ten minutes in the late afternoon. After 6 PM, when the road fills with traffic heading west, allow closer to twenty.",
+        "The Mehdipatnam clinic works in the evening, from 4:00 PM to 8:00 PM, Monday to Saturday, which suits people who work in the offices around Masab Tank or study at the colleges nearby. If you would rather come during the day, our Nampally clinic opens from 10:30 AM to 5:00 PM and is about 4 km away by Lakdikapul. Treatments at both clinics include dental implants, root canal treatment, braces, smile design, composite build-up, scaling and full mouth rehabilitation.",
+      ],
+    },
+    directions: {
+      startingPoint: "Masab Tank bus stop, below the Masab Tank flyover",
+      route: [
+        "From the Masab Tank bus stop, go to the foot of the flyover and turn right onto Masab Tank Road.",
+        "Follow Masab Tank Road south-west past the NMDC offices.",
+        "Where it becomes the Mehdipatnam main road, carry straight on past Sarojini Devi Eye Hospital.",
+        "At Humayun Nagar junction, by Humayun Nagar Police Station, turn off the main road for Royal Colony road. The clinic is near Masjid-e-Azizia.",
+      ],
+      travelTimes: [
+        { label: "Car or auto", value: "about 6–10 min at 4 PM, 12–18 min at 7 PM (about 1.9 km)" },
+        { label: "Two-wheeler", value: "about 5–8 min at 4 PM, 9–14 min at 7 PM" },
+        { label: "Walking", value: "about 25–30 min along Masab Tank Road" },
+      ],
+      landmarks: [
+        {
+          name: "Masab Tank flyover",
+          detail: "The starting point. Masab Tank Road runs south-west from its foot, with Chacha Nehru Park just off it.",
+        },
+        {
+          name: "NMDC",
+          detail: "The NMDC offices mark the point where Masab Tank Road turns into the main road to Mehdipatnam.",
+        },
+        {
+          name: "Sarojini Devi Eye Hospital",
+          detail: "A well-known hospital on the main road, just before Humayun Nagar junction.",
+        },
+        {
+          name: "Humayun Nagar Police Station",
+          detail: "At the junction where you leave the main road for Royal Colony and Masjid-e-Azizia.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Bus",
+          detail:
+            "TGSRTC buses from Masab Tank towards Mehdipatnam stop at NMDC and at Sarojini Devi Eye Hospital. The Sarojini Devi Eye Hospital stop is about 300 m from Humayun Nagar junction.",
+        },
+        {
+          label: "Metro",
+          detail:
+            "Mehdipatnam has no Metro station, so the Metro does not help for this clinic. If you choose the Nampally clinic instead, Lakdikapul station on the Red Line is about 1.2 km from Masab Tank, and Nampally is two stops towards LB Nagar.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Ask for \"Sarojini Devi Eye Hospital, Humayun Nagar\", then Royal Colony near Masjid-e-Azizia.",
+        },
+      ],
+    },
+    eveningRoute: {
+      route: "Masab Tank → Mahavir Marg → Lakdikapul → Public Gardens Road → Nampally",
+      distance: "about 4 km",
+      time: "about 12–18 min by auto or car in the late morning",
+    },
+    localInfo: {
+      commonTreatments: [
+        "root canal treatment",
+        "scaling and polishing",
+        "dental implants",
+        "braces and orthodontics",
+        "composite fillings",
+      ],
+      patientNote:
+        "Patients from Masab Tank often book an evening slot after work or college, since the trip to Mehdipatnam is short.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 0,
+    galleryPick: [2, 4, 7],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How far is Neodent Mehdipatnam from Masab Tank?",
+        answer:
+          "About 1.9 km by road from the Masab Tank bus stop, along Masab Tank Road and the Mehdipatnam main road. Expect 6–10 minutes by auto at 4 PM and 12–18 minutes around 7 PM.",
+      },
+      {
+        question: "Which bus stop is nearest to the clinic when coming from Masab Tank?",
+        answer:
+          "Get down at the Sarojini Devi Eye Hospital stop on the Mehdipatnam main road. From there it is about 300 metres to Humayun Nagar junction and Royal Colony, near Masjid-e-Azizia.",
+      },
+      {
+        question: "Can I use the Metro to reach the Mehdipatnam clinic from Masab Tank?",
+        answer:
+          "Not usefully. Mehdipatnam has no Metro station, and an auto or bus along Masab Tank Road is quicker. The Metro helps only for our Nampally clinic: Lakdikapul to Nampally is two stops on the Red Line.",
+      },
+      {
+        question: "Is there a Neodent branch in Masab Tank?",
+        answer:
+          "No. Neodent's two clinics are in Mehdipatnam (Humayun Nagar) and Nampally. For Masab Tank, Mehdipatnam is the closer of the two.",
+      },
+      {
+        question: "I can only come in the morning. Which clinic should I choose from Masab Tank?",
+        answer:
+          "Choose the Nampally clinic, open from 10:30 AM to 5:00 PM, Monday to Saturday. It is about 4 km from Masab Tank via Lakdikapul. The Mehdipatnam clinic opens only from 4:00 PM to 8:00 PM. Call Nampally on +91 90305 98081.",
+      },
+      {
+        question: "How do I book an evening appointment from Masab Tank?",
+        answer:
+          "Call the Mehdipatnam clinic on +91 90306 48393, or message Neodent on WhatsApp at +91 81437 01230. Mention that you are coming from Masab Tank and the time you can reach.",
+      },
+      {
+        question: "Which dental treatments are available near Masab Tank?",
+        answer:
+          "Patients from Masab Tank are seen at Neodent's Mehdipatnam clinic, about 2 km away. The clinic offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["shanti-nagar", "banjara-hills", "khairatabad", "tolichowki"],
+    published: true,
+    factsVerifiedOn: "2026-12-31",
+    signedOffOn: "2026-12-31",
+  },
+
+  "shanti-nagar": {
+    slug: "shanti-nagar",
+    areaName: "Shanti Nagar",
+    primaryClinicSlug: "mehdipatnam",
+    secondaryClinicSlug: "nampally",
+    seo: {
+      title: "Dental Hospital Near Shanti Nagar, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Shanti Nagar, Masab Tank: Neodent Mehdipatnam, about 2 km away. Root canal, implants, braces. Mon-Sat 4 PM-8 PM. +91 90306 48393.",
+    },
+    h1: "Dental Hospital Near Shanti Nagar, Hyderabad",
+    heroLede:
+      "From Shanti Nagar, beside Masab Tank, Neodent's Mehdipatnam clinic is about 2 km away. Here is the way out of the colony lanes, the stop to get down at and the daytime option at Nampally.",
+    localIntro: {
+      title: "Coming in from Shanti Nagar.",
+      paragraphs: [
+        "Shanti Nagar is the residential pocket between the Masab Tank flyover, AC Guards and Vijay Nagar Colony, laid out along numbered lanes from Shanthinagar Road No. 1 to Road No. 4. Neodent has no clinic inside the colony. The one we point Shanti Nagar residents to is our Mehdipatnam clinic in Humayun Nagar, at 10-3-14B/11/1 near Masjid-e-Azizia, Royal Colony, about 2 km by road.",
+        "Most of the journey is a road you already know: out through the colony lanes to Masab Tank Road, then west along the main road towards Mehdipatnam. The slowest part is often the start, where the lanes meet the busy road under the flyover, so leaving a few minutes early in the evening makes a real difference to the trip.",
+        "Because the Mehdipatnam clinic keeps evening hours, 4:00 PM to 8:00 PM from Monday to Saturday, a visit can usually be fitted around school and work. Older relatives may find an auto booked from the door easier than a bus. If a morning suits you better, our Nampally clinic is about 3.5 km away via Vijay Nagar Colony and Mallepally and keeps daytime hours. Ask either team about implants, root canal treatment, braces, smile design, cosmetic build-ups, scaling or full mouth rehabilitation.",
+      ],
+    },
+    directions: {
+      startingPoint: "Shantinagar Club, Shanthinagar Road No. 2",
+      route: [
+        "From Shanthinagar Road No. 2, head west through the colony to Masab Tank Road, below the flyover.",
+        "Turn left onto Masab Tank Road and follow it south-west, passing NMDC.",
+        "Keep going on the main road towards Mehdipatnam until you pass Sarojini Devi Eye Hospital.",
+        "Turn off at Humayun Nagar junction, next to Humayun Nagar Police Station, for Royal Colony road, and ask for Masjid-e-Azizia.",
+      ],
+      travelTimes: [
+        { label: "Car or auto", value: "about 7–11 min at 4 PM, 13–20 min at 7 PM (about 2.1 km)" },
+        { label: "Two-wheeler", value: "about 6–9 min at 4 PM, 10–15 min at 7 PM" },
+        { label: "Walking", value: "about 28–35 min via Masab Tank Road" },
+      ],
+      landmarks: [
+        {
+          name: "Shantinagar Club and the Shanthi Nagar Urban Primary Health Centre",
+          detail: "Inside the colony, near where the route begins.",
+        },
+        {
+          name: "Masab Tank flyover",
+          detail: "Where the colony lanes come out onto Masab Tank Road. Turn left here.",
+        },
+        {
+          name: "NMDC",
+          detail: "On Masab Tank Road, at the start of the main road into Mehdipatnam.",
+        },
+        {
+          name: "Sarojini Devi Eye Hospital and Humayun Nagar Police Station",
+          detail: "Both are at the Humayun Nagar end of the main road, where you turn for Royal Colony.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Bus",
+          detail:
+            "Walk out to the Masab Tank stop or the Masab Tank JNTU stop by the Jawaharlal Nehru Architecture and Fine Arts University. Take a TGSRTC bus towards Mehdipatnam and get down at Sarojini Devi Eye Hospital, about 300 m from Humayun Nagar junction.",
+        },
+        {
+          label: "Metro",
+          detail:
+            "No Metro line reaches Mehdipatnam. For the Nampally clinic, Lakdikapul station on the Red Line is about 1 km from Shanti Nagar, and Nampally is two stops towards LB Nagar.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Ask for \"Humayun Nagar, Mehdipatnam, near Sarojini Devi Eye Hospital\", then Royal Colony by Masjid-e-Azizia.",
+        },
+      ],
+    },
+    eveningRoute: {
+      route: "Shanti Nagar → Vijay Nagar Colony → Mallepally → Nampally",
+      distance: "about 3.5 km",
+      time: "about 12–18 min by auto or car in the late morning",
+    },
+    localInfo: {
+      commonTreatments: [
+        "scaling and polishing",
+        "root canal treatment",
+        "braces and orthodontics",
+        "composite build-up",
+        "dental implants",
+      ],
+      patientNote:
+        "Families from Shanti Nagar can book check-ups for more than one person in the same evening slot.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 2,
+    galleryPick: [0, 5, 6],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How do I get from Shanti Nagar to the Mehdipatnam clinic?",
+        answer:
+          "Leave the colony by Shanthinagar Road No. 2 to Masab Tank Road, turn left and stay on the main road to Humayun Nagar junction. Royal Colony, near Masjid-e-Azizia, is just off the junction. It is about 2.1 km in all.",
+      },
+      {
+        question: "How long does an auto take from Shanti Nagar in the evening?",
+        answer:
+          "Around 7–11 minutes at 4 PM and 13–20 minutes around 7 PM, when traffic builds on Masab Tank Road.",
+      },
+      {
+        question: "Is the Mehdipatnam clinic or the Nampally clinic nearer to Shanti Nagar?",
+        answer:
+          "Mehdipatnam, at about 2.1 km, against about 3.5 km for Nampally. Choose by timing: Mehdipatnam is open from 4:00 PM to 8:00 PM and Nampally from 10:30 AM to 5:00 PM, both Monday to Saturday.",
+      },
+      {
+        question: "Does Neodent have a clinic inside Shanti Nagar?",
+        answer:
+          "No. Neodent has two clinics, in Mehdipatnam and in Nampally. From Shanti Nagar, the Mehdipatnam clinic in Humayun Nagar is the closer one.",
+      },
+      {
+        question: "Which bus should I take from Shanti Nagar?",
+        answer:
+          "Any TGSRTC bus towards Mehdipatnam from the Masab Tank or Masab Tank JNTU stop. Get down at Sarojini Devi Eye Hospital and walk about 300 metres to Humayun Nagar junction.",
+      },
+      {
+        question: "Who do I call to book an appointment from Shanti Nagar?",
+        answer:
+          "Call the Mehdipatnam clinic on +91 90306 48393, or message Neodent on WhatsApp at +91 81437 01230. For a daytime visit, call the Nampally clinic on +91 90305 98081.",
+      },
+      {
+        question: "Which dental treatments are available near Shanti Nagar?",
+        answer:
+          "Patients from Shanti Nagar are seen at Neodent's Mehdipatnam clinic, about 2 km away. It offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["masab-tank", "banjara-hills", "khairatabad"],
+    published: true,
+    factsVerifiedOn: "2026-12-31",
+    signedOffOn: "2026-12-31",
+  },
+
+  khairatabad: {
+    slug: "khairatabad",
+    areaName: "Khairatabad",
+    primaryClinicSlug: "mehdipatnam",
+    secondaryClinicSlug: "nampally",
+    seo: {
+      title: "Dental Hospital Near Khairatabad, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Khairatabad: Neodent Mehdipatnam, 4.3 km, open Mon-Sat 4 PM-8 PM. For daytime visits, Nampally is 3 Metro stops away. +91 90306 48393.",
+    },
+    h1: "Dental Hospital Near Khairatabad, Hyderabad",
+    heroLede:
+      "From Khairatabad, Neodent's Mehdipatnam clinic is about 4.3 km away via Lakdikapul and Masab Tank, and it is open in the evening. For a daytime visit, our Nampally clinic is nearer, three Metro stops away.",
+    localIntro: {
+      title: "Two ways to Neodent from Khairatabad.",
+      paragraphs: [
+        "Khairatabad is best known for its five-road circle, the Visvesvaraya statue and the giant Ganesh idol that goes up near the State Library every year. Neodent has no clinic in Khairatabad. This page sets out the route to our Mehdipatnam clinic in Humayun Nagar, at 10-3-14B/11/1 near Masjid-e-Azizia in Royal Colony, which is about 4.3 km by road and works in the evening.",
+        "We should be plain about distance. If you can come during the day, our Nampally clinic is the nearer one, about 3 km from Khairatabad and only three stops away on the Metro Red Line. Mehdipatnam makes more sense when you need an appointment after work, because it opens from 4:00 PM to 8:00 PM, Monday to Saturday, while Nampally closes at 5:00 PM.",
+        "The road to Mehdipatnam runs south through Chintal Basti to Lakdikapul, then west along Mahavir Marg and over the Masab Tank flyover. Evening traffic builds on this stretch, so an early-evening slot makes the trip shorter. Whichever clinic you pick, you can ask about dental implants, root canal treatment, braces, smile design, composite work, scaling and full mouth rehabilitation.",
+      ],
+    },
+    directions: {
+      startingPoint: "Khairatabad Metro Station, by the Visvesvaraya statue circle",
+      route: [
+        "From Khairatabad Metro Station, head south on the Lakdikapul road past the Chintal Basti bus stop.",
+        "At Lakdikapul, keep to the Mahavir Marg side towards Masab Tank, passing Mahavir Hospital.",
+        "Cross the Masab Tank flyover and continue on the main road towards Mehdipatnam, past NMDC and Sarojini Devi Eye Hospital.",
+        "At Humayun Nagar junction, by Humayun Nagar Police Station, turn off for Royal Colony road. The clinic is near Masjid-e-Azizia.",
+      ],
+      travelTimes: [
+        { label: "Car or auto", value: "about 14–20 min at 4 PM, 25–35 min at 7 PM (about 4.3 km)" },
+        { label: "Two-wheeler", value: "about 11–15 min at 4 PM, 18–25 min at 7 PM" },
+      ],
+      landmarks: [
+        {
+          name: "Visvesvaraya statue circle and Khairatabad Metro Station",
+          detail: "The starting point, at the five-road Khairatabad circle.",
+        },
+        {
+          name: "Lakdikapul and Lotus Children's Hospital",
+          detail: "Where the road turns west towards Masab Tank.",
+        },
+        {
+          name: "Mahavir Hospital and the Masab Tank flyover",
+          detail: "Along Mahavir Marg, before the flyover takes you over Masab Tank.",
+        },
+        {
+          name: "Sarojini Devi Eye Hospital and Humayun Nagar Police Station",
+          detail: "At the Humayun Nagar end of the main road, where you turn for Royal Colony.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Metro (Nampally clinic only)",
+          detail:
+            "Khairatabad station is on the Red Line. Ride three stops towards LB Nagar to Nampally, leave by Gate C and walk about 230 m to the Medwin Hospital Complex. No Metro line reaches Mehdipatnam.",
+        },
+        {
+          label: "Bus",
+          detail:
+            "TGSRTC buses run from Khairatabad to Lakdikapul. From Lakdikapul or Masab Tank, buses towards Mehdipatnam stop at Sarojini Devi Eye Hospital, about 300 m from Humayun Nagar junction.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Ask for \"Humayun Nagar, near Sarojini Devi Eye Hospital, Mehdipatnam\".",
+        },
+      ],
+    },
+    eveningRoute: {
+      route: "Khairatabad → Lakdikapul → Public Gardens Road → Nampally",
+      distance: "about 3 km",
+      time: "about 10–16 min by auto or car, or three Metro stops",
+    },
+    localInfo: {
+      commonTreatments: [
+        "root canal treatment",
+        "dental implants",
+        "crowns and bridges",
+        "scaling and polishing",
+        "smile design",
+      ],
+      patientNote:
+        "Patients from Khairatabad who work in the offices around the circle often prefer an evening slot after work.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 6,
+    galleryPick: [1, 3, 7],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "Is Nampally nearer than Mehdipatnam if I live in Khairatabad?",
+        answer:
+          "Yes. Nampally is about 3 km from Khairatabad and three Metro stops away. Mehdipatnam is about 4.3 km by road with no Metro link. Choose Nampally for a daytime visit (10:30 AM to 5:00 PM) and Mehdipatnam if you need an evening slot (4:00 PM to 8:00 PM).",
+      },
+      {
+        question: "How long is the evening drive from Khairatabad to Mehdipatnam?",
+        answer:
+          "About 14–20 minutes at 4 PM and 25–35 minutes around 7 PM, via Lakdikapul, Mahavir Marg and the Masab Tank flyover.",
+      },
+      {
+        question: "Can I take the Metro from Khairatabad to a Neodent clinic?",
+        answer:
+          "Only to Nampally. Board the Red Line at Khairatabad towards LB Nagar and get off at Nampally after three stops. Use Gate C and walk about 230 metres. No Metro line reaches Mehdipatnam.",
+      },
+      {
+        question: "Does Neodent have a clinic in Khairatabad?",
+        answer:
+          "No. Neodent has two clinics, in Mehdipatnam and in Nampally. Patients from Khairatabad can use either, depending on the time of day.",
+      },
+      {
+        question: "Where should I get down if I come by bus from Khairatabad?",
+        answer:
+          "For the Mehdipatnam clinic, get down at the Sarojini Devi Eye Hospital stop on the Mehdipatnam main road, then walk about 300 metres to Humayun Nagar junction and Royal Colony.",
+      },
+      {
+        question: "How do I book from Khairatabad?",
+        answer:
+          "For an evening visit, call Mehdipatnam on +91 90306 48393. For a daytime visit, call Nampally on +91 90305 98081. You can also message Neodent on WhatsApp at +91 81437 01230.",
+      },
+      {
+        question: "Which dental treatments are available near Khairatabad?",
+        answer:
+          "Both Neodent clinics, Mehdipatnam (about 4.3 km) and Nampally (about 3 km), offer root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["banjara-hills", "masab-tank", "basheer-bagh"],
+    published: true,
+    factsVerifiedOn: "2026-12-31",
+    signedOffOn: "2026-12-31",
+  },
+
+  tolichowki: {
+    slug: "tolichowki",
+    areaName: "Tolichowki",
+    primaryClinicSlug: "mehdipatnam",
+    secondaryClinicSlug: "nampally",
+    seo: {
+      title: "Dental Hospital Near Tolichowki, Hyderabad | Neodent",
+      description:
+        "Dental hospital near Tolichowki: Neodent Mehdipatnam, 3 km via Nanal Nagar. Root canal, implants, braces, smile design. Mon-Sat 4 PM-8 PM. +91 90306 48393.",
+    },
+    h1: "Dental Hospital Near Tolichowki, Hyderabad",
+    heroLede:
+      "Neodent's Mehdipatnam clinic is about 3 km from Tolichowki, straight along the main road through Nanal Nagar and Mehdipatnam. Here is the route, where buses stop and how to plan around evening traffic.",
+    localIntro: {
+      title: "Planning a visit from Tolichowki.",
+      paragraphs: [
+        "Tolichowki sits on the western side of the city, between Golconda Fort and the roads to the IT corridor, and it has plenty of local clinics of its own. If you are looking for a specialist-led practice that has treated patients in Hyderabad since 1994, our nearest clinic is in Mehdipatnam. Neodent does not have a clinic in Tolichowki. The Mehdipatnam clinic is in Humayun Nagar, at 10-3-14B/11/1 near Masjid-e-Azizia, Royal Colony, about 3.2 km by road from the Tolichowki flyover.",
+        "The route could hardly be simpler. One main road runs east from Tolichowki through Salarjung Colony, Nanal Nagar and Rethibowli to Mehdipatnam, and the clinic is just past the Mehdipatnam bus stop at Humayun Nagar junction. What changes is the traffic. The road is busy most evenings, so a 4 PM or 5 PM appointment is usually far quicker to reach than one at 7 PM.",
+        "The Mehdipatnam clinic is open from 4:00 PM to 8:00 PM, Monday to Saturday. If you need to come during the day, our Nampally clinic is open from 10:30 AM to 5:00 PM, but it is about 8.5 km from Tolichowki, so Mehdipatnam will be the easier trip for most people on this side of the city. Treatments on offer include dental implants, root canal treatment, braces, smile design, composite build-up, scaling and full mouth rehabilitation.",
+      ],
+    },
+    directions: {
+      startingPoint: "Tolichowki flyover, by the Tolichowki bus stop",
+      route: [
+        "From the Tolichowki flyover, head east on the main road towards Mehdipatnam, past Salarjung Colony.",
+        "At Nanal Nagar junction, keep left on the main road and continue through Rethibowli.",
+        "Pass the Mehdipatnam bus stop and Rythu Bazar, where the P.V. Narasimha Rao Expressway begins overhead.",
+        "Continue to Humayun Nagar junction, by Humayun Nagar Police Station, and turn off for Royal Colony road. The clinic is near Masjid-e-Azizia.",
+      ],
+      travelTimes: [
+        { label: "Car or auto", value: "about 10–15 min at 4 PM, 20–30 min at 7 PM (about 3.2 km)" },
+        { label: "Two-wheeler", value: "about 8–12 min at 4 PM, 15–22 min at 7 PM" },
+        { label: "Bus and walk", value: "about 20–30 min at 4 PM, including the short walk from the Mehdipatnam stop" },
+      ],
+      landmarks: [
+        {
+          name: "Tolichowki flyover",
+          detail: "The starting point. Head east, towards Mehdipatnam.",
+        },
+        {
+          name: "Nanal Nagar junction",
+          detail: "Keep left here on the main road towards Mehdipatnam.",
+        },
+        {
+          name: "Mehdipatnam Rythu Bazar and bus stop",
+          detail: "Just before the junction where you turn. The P.V. Narasimha Rao Expressway starts overhead.",
+        },
+        {
+          name: "Humayun Nagar Police Station",
+          detail: "At Humayun Nagar junction, where you leave the main road for Royal Colony.",
+        },
+      ],
+      publicTransport: [
+        {
+          label: "Bus",
+          detail:
+            "TGSRTC buses run from Tolichowki to Mehdipatnam. Get down at the Mehdipatnam stop near Rythu Bazar and walk east about 150 m to Humayun Nagar junction.",
+        },
+        {
+          label: "Metro",
+          detail: "There is no Metro station in Tolichowki or Mehdipatnam.",
+        },
+        {
+          label: "Auto or cab",
+          detail: "Ask for \"Humayun Nagar junction, Mehdipatnam\", by the police station, then Royal Colony near Masjid-e-Azizia.",
+        },
+      ],
+    },
+    eveningRoute: {
+      route: "Tolichowki → Mehdipatnam → Masab Tank flyover → Lakdikapul → Nampally",
+      distance: "about 8.5 km",
+      time: "about 25–35 min by auto or car in the late morning",
+    },
+    localInfo: {
+      commonTreatments: [
+        "dental implants",
+        "root canal treatment",
+        "full mouth rehabilitation",
+        "smile design",
+        "braces and orthodontics",
+      ],
+      patientNote:
+        "Patients from Tolichowki usually come for planned treatment, such as implants or full mouth rehabilitation, and book an early-evening slot.",
+      languages: neodentLanguages,
+    },
+    heroPhoto: 7,
+    galleryPick: [0, 2, 5],
+    treatmentIds: allTreatmentIds,
+    faqs: [
+      {
+        question: "How far is Tolichowki from Neodent's Mehdipatnam clinic?",
+        answer:
+          "About 3.2 km by road from the Tolichowki flyover, all along the main road through Nanal Nagar and Mehdipatnam to Humayun Nagar junction.",
+      },
+      {
+        question: "When is the traffic lightest between Tolichowki and Mehdipatnam?",
+        answer:
+          "Within the clinic's hours, the earlier the better. Expect about 10–15 minutes by car or auto at 4 PM and 20–30 minutes around 7 PM.",
+      },
+      {
+        question: "Which bus stop should I use for the clinic when coming from Tolichowki?",
+        answer:
+          "Get down at the Mehdipatnam stop near Rythu Bazar, then walk east about 150 metres to Humayun Nagar junction and turn off for Royal Colony, near Masjid-e-Azizia.",
+      },
+      {
+        question: "Does Neodent have a clinic in Tolichowki?",
+        answer:
+          "No. Neodent has two clinics, in Mehdipatnam and in Nampally. From Tolichowki, the Mehdipatnam clinic in Humayun Nagar is much the nearer of the two.",
+      },
+      {
+        question: "Is the Nampally clinic an option from Tolichowki?",
+        answer:
+          "Yes, for daytime visits between 10:30 AM and 5:00 PM. It is about 8.5 km away via Mehdipatnam, Masab Tank and Lakdikapul, so allow 25–35 minutes. Call +91 90305 98081.",
+      },
+      {
+        question: "How do I book an appointment from Tolichowki?",
+        answer:
+          "Call the Mehdipatnam clinic on +91 90306 48393, or message Neodent on WhatsApp at +91 81437 01230. You can also send an enquiry from the contact page.",
+      },
+      {
+        question: "Which dental treatments are available near Tolichowki?",
+        answer:
+          "Patients from Tolichowki are seen at Neodent's Mehdipatnam clinic, about 3 km away. It offers root canal treatment, dental implants, full mouth rehabilitation, braces and orthodontics, smile design and cosmetic dentistry, composite build-up, and scaling and polishing. Each treatment has its own page on this site.",
+      },
+    ],
+    relatedAreaSlugs: ["masab-tank", "shanti-nagar", "banjara-hills"],
+    published: true,
+    factsVerifiedOn: "2026-12-31",
+    signedOffOn: "2026-12-31",
+  },
 };
 
 /* ------------------------------ publish gate ------------------------------ */
@@ -1160,8 +1746,8 @@ export function areaPublishIssues(area: AreaPage): string[] {
   const others = areaSlugs.filter((s) => s !== area.slug).map((s) => areaPages[s]);
 
   if (!area.published) issues.push("1. `published` is false.");
-  if (!(area.primaryClinicSlug in clinicLocations)) {
-    issues.push("2. `primaryClinicSlug` does not match a real clinic.");
+  if (!areaClinicSlugs(area).every((slug) => slug in clinicLocations)) {
+    issues.push("2. `primaryClinicSlug` (or an associated clinic) does not match a real clinic.");
   }
   const d = area.directions;
   if (d.route.length === 0 || !area.factsVerifiedOn) {
@@ -1169,6 +1755,12 @@ export function areaPublishIssues(area: AreaPage): string[] {
   }
   if (d.landmarks.length < MIN_LANDMARKS) {
     issues.push(`4. Needs at least ${MIN_LANDMARKS} landmarks (has ${d.landmarks.length}).`);
+  }
+  const s = area.secondaryDirections;
+  if (s && (s.route.length === 0 || s.landmarks.length < MIN_LANDMARKS)) {
+    issues.push(
+      `4. \`secondaryDirections\` needs a route and at least ${MIN_LANDMARKS} landmarks.`,
+    );
   }
   const introWords = words(introText(area)).length;
   if (introWords < MIN_INTRO_WORDS) {
@@ -1213,6 +1805,17 @@ export const isAreaSlug = (value: string): value is AreaSlug =>
 
 export function getArea(slug: string): AreaPage | undefined {
   return isAreaSlug(slug) ? areaPages[slug] : undefined;
+}
+
+/**
+ * Clinics an area counts for in listings and schema: the primary clinic,
+ * plus the secondary clinic when the record gives a route to it
+ * (`secondaryDirections`).
+ */
+export function areaClinicSlugs(area: AreaPage): ClinicLocationSlug[] {
+  return area.secondaryClinicSlug && area.secondaryDirections
+    ? [area.primaryClinicSlug, area.secondaryClinicSlug]
+    : [area.primaryClinicSlug];
 }
 
 /** Slugs that pass every gate. These are the only ones that may be indexed or linked. */

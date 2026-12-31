@@ -10,9 +10,13 @@ import heroStyles from "@/components/clinic/branch/BranchHero.module.css";
 import { branchContent } from "@/components/clinic/branch/branch-content";
 import { ContactNextStep } from "@/components/sections/ContactNextStep";
 import { AppButton } from "@/components/ui/AppButton";
-import { areaPages, type AreaSlug } from "@/lib/area-data";
+import { areaClinicSlugs, areaPages, type AreaSlug } from "@/lib/area-data";
 import { clinicLocationSlugs, clinicLocations } from "@/lib/clinic-data";
-import { NAMPALLY_SPACES_IMAGES } from "@/lib/pages/clinic-content";
+import {
+  NAMPALLY_SPACES_IMAGES,
+  areaPhotos,
+  type SpacesGalleryImage,
+} from "@/lib/pages/clinic-content";
 import areaStyles from "./AreaPageView.module.css";
 import styles from "./AreasHubView.module.css";
 
@@ -40,28 +44,37 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
   const heroPhoto = NAMPALLY_SPACES_IMAGES[HERO_PHOTO_INDEX] ?? NAMPALLY_SPACES_IMAGES[0];
   const heroPortrait = heroPhoto.height > heroPhoto.width;
 
-  /* One photo per card, never the hero's, and only one of the two street
-     views (frontage and entrance look alike side by side). With more areas
-     than photos, a card falls back to the least-used photo that is still
-     not the hero's, so repeats are spread out instead of stacking up. */
-  const used = new Set<number>([HERO_PHOTO_INDEX]);
-  const uses = new Map<number, number>();
-  const cardPhoto = new Map<AreaSlug, number>();
+  /* One photo per card, never the hero's, and only one of the two Nampally
+     street views (frontage and entrance look alike side by side). Each card
+     uses its own primary clinic's photo set. With more areas than photos, a
+     card falls back to the least-used photo that is still not the hero's,
+     so repeats are spread out instead of stacking up. Photos are tracked by
+     file, since the two clinics' sets share index numbers. */
+  const streetViews = new Set(
+    STREET_VIEWS.map((index) => NAMPALLY_SPACES_IMAGES[index]?.src).filter(Boolean),
+  );
+  const used = new Set<string>([heroPhoto.src]);
+  const uses = new Map<string, number>();
+  const cardPhoto = new Map<AreaSlug, SpacesGalleryImage>();
   for (const area of areas) {
-    const fallback = NAMPALLY_SPACES_IMAGES.map((_, index) => index)
-      .filter((index) => index !== HERO_PHOTO_INDEX)
-      .sort((a, b) => (uses.get(a) ?? 0) - (uses.get(b) ?? 0))[0];
+    const set = areaPhotos(area.primaryClinicSlug);
+    const fallback = set
+      .filter((image) => image.src !== heroPhoto.src)
+      .sort((a, b) => (uses.get(a.src) ?? 0) - (uses.get(b.src) ?? 0))[0];
     const pick =
-      [area.heroPhoto, ...area.galleryPick].find(
-        (index) =>
-          NAMPALLY_SPACES_IMAGES[index] &&
-          !used.has(index) &&
-          !(STREET_VIEWS.includes(index) && STREET_VIEWS.some((v) => used.has(v))),
-      ) ??
+      [area.heroPhoto, ...area.galleryPick]
+        .map((index) => set[index])
+        .find(
+          (image) =>
+            image &&
+            !used.has(image.src) &&
+            !(streetViews.has(image.src) && [...streetViews].some((src) => used.has(src))),
+        ) ??
       fallback ??
-      area.heroPhoto;
-    used.add(pick);
-    uses.set(pick, (uses.get(pick) ?? 0) + 1);
+      set[area.heroPhoto] ??
+      set[0];
+    used.add(pick.src);
+    uses.set(pick.src, (uses.get(pick.src) ?? 0) + 1);
     cardPhoto.set(area.slug, pick);
   }
 
@@ -166,10 +179,8 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
             </Reveal>
             <Reveal as="ul" className={styles.grid} stagger={90}>
               {areas.map((area) => {
-                const photo =
-                  NAMPALLY_SPACES_IMAGES[cardPhoto.get(area.slug) ?? area.heroPhoto] ??
-                  NAMPALLY_SPACES_IMAGES[0];
-                const clinic = clinicLocations[area.primaryClinicSlug];
+                const photo = cardPhoto.get(area.slug) ?? NAMPALLY_SPACES_IMAGES[0];
+                const clinicNames = areaClinicSlugs(area).map((slug) => clinicLocations[slug].name);
                 const time = area.directions.travelTimes[0];
                 const figure = time ? leadFigure(time.value) : null;
                 return (
@@ -188,7 +199,9 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
                         <h3 className={styles.cardTitle}>Dental hospital near {area.areaName}</h3>
                         <span className={styles.meta}>
                           <MapPin size={15} aria-hidden="true" />
-                          Served by our {clinic.name} clinic
+                          {clinicNames.length > 1
+                            ? `Served by our ${clinicNames.join(" and ")} clinics`
+                            : `Served by our ${clinicNames[0]} clinic`}
                           {time && figure && (
                             <>
                               {" "}· {figure} by {time.label.toLowerCase()}
@@ -197,7 +210,10 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
                         </span>
                         <span className={styles.text}>{area.heroLede}</span>
                         <span className={styles.more}>
-                          Route, landmarks and parking <ArrowRight size={15} aria-hidden="true" />
+                          {area.directions.parking?.length
+                            ? "Route, landmarks and parking"
+                            : "Route and landmarks"}{" "}
+                          <ArrowRight size={15} aria-hidden="true" />
                         </span>
                       </span>
                     </Link>
@@ -224,7 +240,7 @@ export function AreasHubView({ slugs }: { slugs: readonly AreaSlug[] }) {
             <Reveal className={areaStyles.whichGrid} stagger={100}>
               {clinicLocationSlugs.map((slug) => {
                 const branch = clinicLocations[slug];
-                const served = areas.filter((area) => area.primaryClinicSlug === slug);
+                const served = areas.filter((area) => areaClinicSlugs(area).includes(slug));
                 return (
                   <article
                     key={slug}
