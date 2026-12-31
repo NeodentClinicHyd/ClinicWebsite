@@ -26,7 +26,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "num icon"
+    "icon icon"
     "title title"
     "focus focus"
     "verb verb"
@@ -62,17 +62,10 @@
   transform: scale(0.99);
 }
 
-.number {
-  grid-area: num;
-  align-self: center;
-  color: rgba(38, 48, 51, 0.7);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
 .icon {
   grid-area: icon;
   display: block;
+  justify-self: start;
   width: 52px;
   height: 52px;
 }
@@ -123,18 +116,24 @@
   .tile {
     flex: 0 0 auto;
     min-width: 0;
-    grid-template-columns: 52px auto auto minmax(0, 1fr);
+    grid-template-columns: 52px auto minmax(0, 1fr);
     grid-template-areas:
-      "icon title title title"
-      "icon num focus verb"
-      "icon link link link";
+      "icon title title"
+      "icon focus verb"
+      "icon link link";
     align-items: center;
-    column-gap: 14px;
+    /* No column gap: the focus tag is optional, and an empty column with
+       a gap would indent the verb. Spacing sits on the items instead. */
+    column-gap: 0;
     min-height: 72px;
     padding: 10px 14px 4px;
   }
   .icon {
     align-self: start;
+    margin-right: 14px;
+  }
+  .focus {
+    margin-right: 12px;
   }
   .title {
     margin: 0;

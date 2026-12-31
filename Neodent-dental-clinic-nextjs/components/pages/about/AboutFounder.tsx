@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
+import { AppButton } from "@/components/ui/AppButton";
 import { AboutBackdrop } from "./AboutBackdrop";
 import shared from "./AboutShared.module.css";
 import styles from "./AboutFounder.module.css";
@@ -97,6 +99,14 @@ export function AboutFounder() {
                   <dd>Mehdipatnam and Nampally</dd>
                 </div>
               </dl>
+            </div>
+            {/* Same action as Dr. Miftah's card in AboutExperience. */}
+            <div className={styles.action}>
+              <AppButton href="/doctors/dr-siraj-ur-rahman" variant="primary">
+                View profile
+                <span className={styles.srOnly}> of Dr. Mohd. Siraj Ur Rahman</span>{" "}
+                <ArrowRight size={15} aria-hidden="true" />
+              </AppButton>
             </div>
           </Reveal>
 

@@ -1,0 +1,52 @@
+/* Dr. Siraj page wrapper (fork of DrMiftahPage.module.css, --mf-* renamed
+   --sr-*). The page's custom properties live here so every
+   band reads the same values (same recipe as /doctors, /clinic and /about:
+   the dark-band glow and icon pattern come from the home hero). A band
+   overrides a value by setting the same property on its own class.
+
+   Band rhythm: dark header, light profile index and biography, dark
+   clinical focus, light full scope, dark public talks, light teaching,
+   dark recognition, dark photographs, light locations, dark closing block. */
+
+.page {
+  /* Dark-band layer recipe: glow centre and strength. */
+  --sr-glow-x: calc(50% + min(290px, 23vw));
+  --sr-glow-y: 50%;
+  --sr-glow-a: 0.3;
+  --sr-glow-rx: min(460px, 36vw);
+  --sr-glow-ry: 72%;
+  --sr-glow2-a: 0.12;
+
+  /* Pattern tile: strength, size and the mask that fades it out
+     before the text column. */
+  --sr-pattern-o: 0.125;
+  --sr-pattern-size: 420px;
+  --sr-pattern-rx: min(345px, 26vw);
+  --sr-pattern-ry: 86%;
+
+  /* Section rhythm. */
+  --sr-pad-y: clamp(72px, 8vw, 112px);
+  --sr-container: min(1180px, calc(100% - 48px));
+  --sr-radius: 0.35rem;
+  --sr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dark surfaces. */
+  --sr-dark-top: var(--neodent-charcoal);
+  --sr-dark-bottom: #0f1315;
+  --sr-glass: rgba(16, 21, 23, 0.72);
+  --sr-glass-line: rgba(255, 255, 255, 0.12);
+  --sr-ivory-muted: rgba(248, 246, 239, 0.78);
+}
+
+@media (max-width: 1023px) {
+  .page {
+    /* Below 1024px the media sits under the copy, so the light moves
+       to the lower middle of the band. */
+    --sr-glow-x: 50%;
+    --sr-glow-y: 78%;
+    --sr-glow-rx: min(420px, 90vw);
+    --sr-pattern-rx: min(420px, 92vw);
+    --sr-pattern-ry: 46%;
+    --sr-container: min(100% - 32px, 640px);
+  }
+}

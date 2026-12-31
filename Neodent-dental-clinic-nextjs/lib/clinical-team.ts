@@ -64,7 +64,7 @@ export const clinicalTeam: readonly ClinicalTeamMember[] = [
     alt: "Dr. Mohd. Siraj Ur Rahman",
     image: "/assets/Dr. Mohd. Siraj Ur Rahman - Neodent Dental Hospital Hyd.png",
     crop: { file: [714, 623], width: 155, left: -34, top: 14 },
-    href: "/about#founder",
+    href: "/doctors/dr-siraj-ur-rahman",
   },
   {
     id: "muti",

@@ -176,7 +176,7 @@ export function AreaPageView({ area }: { area: AreaPage }) {
       heading: "Doctors and Neodent",
       Icon: UsersRound,
       links: [
-        { href: "/about#founder", label: founder.name },
+        { href: "/doctors/dr-siraj-ur-rahman", label: founder.name },
         ...(listedClinician ? [{ href: listedClinician.href, label: listedClinician.name }] : []),
         { href: "/doctors", label: "Our doctors" },
         { href: "/about", label: `About Neodent, since ${legacyStats.established}` },

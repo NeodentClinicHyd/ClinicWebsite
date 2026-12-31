@@ -61,7 +61,7 @@ export function PatientVoices() {
     <section className={styles.section} aria-labelledby="miftah-voices-title">
       <div className={styles.container}>
         <SectionHead
-          eyebrow="08 / PATIENT VOICES"
+          eyebrow="PATIENT VOICES"
           id="miftah-voices-title"
           title="What patients say."
           accent="In their own words."
@@ -78,9 +78,6 @@ export function PatientVoices() {
           >
             {REVIEWS.map((review) => (
               <figure className={styles.card} key={review.index}>
-                <span className={styles.index} aria-hidden="true">
-                  {review.index}
-                </span>
                 <blockquote className={styles.quote}>
                   <p>&ldquo;{review.quote}&rdquo;</p>
                 </blockquote>

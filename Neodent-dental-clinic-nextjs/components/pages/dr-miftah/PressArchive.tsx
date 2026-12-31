@@ -22,10 +22,6 @@ import styles from "./PressArchive.module.css";
    moving) is gone: the row only moves when the visitor scrolls it.
    ------------------------------------------------------------------ */
 
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
-
 export function PressArchive() {
   const items = PRESS_CLIPPINGS;
   const total = items.length;
@@ -79,13 +75,13 @@ export function PressArchive() {
         <div className={styles.headRow}>
           <SectionHead
             tone="dark"
-            eyebrow="09 / RECOGNITION"
+            eyebrow="RECOGNITION"
             id="miftah-recognition-title"
             title="Recognition earned over time."
           />
           <Reveal as="p" className={styles.meta}>
             <span>Press archive</span>
-            <span>{pad(total)} clippings &middot; select to enlarge</span>
+            <span>{total} clippings &middot; select to enlarge</span>
           </Reveal>
         </div>
 
@@ -107,7 +103,7 @@ export function PressArchive() {
                   type="button"
                   className={styles.card}
                   onClick={() => setOpen(i)}
-                  aria-label={`Open press clipping ${pad(i + 1)} of ${pad(total)} \u2014 ${item.publication}`}
+                  aria-label={`Open press clipping ${i + 1} of ${total} \u2014 ${item.publication}`}
                   aria-haspopup="dialog"
                 >
                   <Image
@@ -119,9 +115,6 @@ export function PressArchive() {
                     draggable={false}
                   />
                 </button>
-                <span className={styles.index} aria-hidden="true">
-                  {pad(i + 1)}
-                </span>
               </li>
             ))}
           </Reveal>

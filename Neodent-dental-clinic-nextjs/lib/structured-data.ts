@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site-data";
 import { clinicLocations } from "@/lib/clinic-data";
-import { areaPages, publishedAreaSlugs } from "@/lib/area-data";
+import { areaClinicSlugs, areaPages, publishedAreaSlugs } from "@/lib/area-data";
 
 /**
  * JSON-LD structured data for the site, built entirely from verified
@@ -36,6 +36,9 @@ export const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/assets/Neodent%20dental%20hospital%20hyderabad%20logo.jpeg`,
   foundingDate: "1994",
+  /* The founder's Person entity lives on his profile page
+     (app/doctors/dr-siraj-ur-rahman/page.tsx); referenced by @id. */
+  founder: { "@id": `${SITE_URL}/doctors/dr-siraj-ur-rahman/#person` },
   /* Instagram is the verified profile URL already rendered in the
      footer. The footer Facebook URL is a /photos deep link - add it
      here only after the client confirms the canonical profile URL. */
@@ -46,11 +49,12 @@ function locationJsonLd(
   clinic: (typeof clinicLocations)[keyof typeof clinicLocations],
 ) {
   const url = `${SITE_URL}/clinic/${clinic.slug}`;
-  /* Localities with a published area page that routes to this clinic.
+  /* Localities with a published area page that routes to this clinic,
+     as primary or as an associated second clinic (areaClinicSlugs).
      Empty until an area passes the publish gate. */
   const areaServed = publishedAreaSlugs()
     .map((slug) => areaPages[slug])
-    .filter((area) => area.primaryClinicSlug === clinic.slug)
+    .filter((area) => areaClinicSlugs(area).includes(clinic.slug))
     .map((area) => ({ "@type": "Place", name: `${area.areaName}, Hyderabad` }));
 
   return {

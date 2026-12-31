@@ -74,7 +74,7 @@ export function Education() {
       <div className={styles.container}>
         <SectionHead
           tone="dark"
-          eyebrow="05 / EDUCATION & TRAINING"
+          eyebrow="EDUCATION & TRAINING"
           id="miftah-edu-title"
           title="A foundation"
           accent="built formally."
@@ -84,11 +84,8 @@ export function Education() {
         <div className={styles.grid}>
           <div className={styles.journey}>
             <Reveal as="ol" className={styles.steps} stagger={100}>
-              {EDUCATION_STEPS.map((step, index) => (
+              {EDUCATION_STEPS.map((step) => (
                 <li className={`${styles.step} ${step.final ? styles.final : ""}`} key={step.title}>
-                  <span className={styles.stepNumber} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className={styles.node} aria-hidden="true" />
                   <div className={styles.stepBody}>
                     <span className={styles.kicker}>{step.kicker}</span>
@@ -103,8 +100,8 @@ export function Education() {
               ))}
             </Reveal>
             <Reveal className={styles.facts} aria-hidden="true">
-              <span>05 Stages</span>
-              <span>04 Institutions</span>
+              <span>Five stages</span>
+              <span>Four institutions</span>
               <span>FICOI &mdash; U.S.A.</span>
             </Reveal>
           </div>
@@ -139,9 +136,7 @@ export function Education() {
                   />
                 </div>
                 <figcaption className={styles.caption}>
-                  <span className={styles.label} aria-hidden="true">
-                    ii
-                  </span>
+                  <span className={styles.label}>Ceremony</span>
                   <span>Professional ceremony</span>
                 </figcaption>
               </figure>

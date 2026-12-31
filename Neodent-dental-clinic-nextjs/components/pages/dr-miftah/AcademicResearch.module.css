@@ -124,7 +124,7 @@
 }
 .pubLink {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 16px 18px;
   border: 1px solid var(--neodent-border);
@@ -149,12 +149,6 @@
 }
 .pubLink:active {
   transform: scale(0.99);
-}
-.pubIndex {
-  font-family: var(--app-font-serif);
-  font-size: 1.4rem;
-  line-height: 1.1;
-  color: var(--neodent-red);
 }
 .pubBody {
   display: flex;

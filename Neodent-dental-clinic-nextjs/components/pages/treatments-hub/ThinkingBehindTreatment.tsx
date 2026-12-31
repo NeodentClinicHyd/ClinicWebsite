@@ -17,10 +17,13 @@ import styles from "./ThinkingBehindTreatment.module.css";
    No marker highlights on dark text; key phrases are semibold ivory.
    Doctor names, roles, rows and alt text come from DOCTORS unchanged.\n   The portrait is the shared DoctorPortrait (cut-out + crop from\n   lib/clinical-team.ts), the same framing as the home and About pages. */
 
-/* Added link so the two cards end on the same line: the founder has no
-   profile page, so his card points to the founder section of /about. */
+/* Founder profile link (the DOCTORS entry for him carries no href), so
+   the two cards end on the same line. Label matches Dr. Miftah's. */
 const FOUNDER_LINKS: Record<string, { href: string; label: string }> = {
-  siraj: { href: "/about#founder", label: "Read about the founder" },
+  siraj: {
+    href: "/doctors/dr-siraj-ur-rahman",
+    label: "View Dr. Mohd. Siraj Ur Rahman\u2019s profile",
+  },
 };
 
 export function ThinkingBehindTreatment() {

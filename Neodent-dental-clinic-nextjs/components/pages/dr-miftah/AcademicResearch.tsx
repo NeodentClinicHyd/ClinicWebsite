@@ -86,7 +86,7 @@ export function AcademicResearch() {
     >
       <div className={styles.container}>
         <SectionHead
-          eyebrow="06 / ACADEMIC & RESEARCH"
+          eyebrow="ACADEMIC & RESEARCH"
           id="miftah-academic-title"
           title="Published work and teaching."
           lede={
@@ -142,13 +142,12 @@ export function AcademicResearch() {
                   className={styles.pubmedLogo}
                 />
                 <span className={styles.pubmedCount}>
-                  Indexed on PubMed &middot; {String(PUBLICATIONS.length).padStart(2, "0")}{" "}
-                  publications
+                  Indexed on PubMed &middot; {PUBLICATIONS.length} publications
                 </span>
               </p>
             </Reveal>
             <Reveal as="ol" className={styles.pubList} stagger={80}>
-              {PUBLICATIONS.map((publication, index) => (
+              {PUBLICATIONS.map((publication) => (
                 <li className={styles.pub} key={publication.href}>
                   <a
                     href={publication.href}
@@ -156,9 +155,6 @@ export function AcademicResearch() {
                     rel="noopener noreferrer"
                     className={styles.pubLink}
                   >
-                    <span className={styles.pubIndex} aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <span className={styles.pubBody}>
                       <span className={styles.pubMeta}>
                         {publication.journal} &middot; {publication.year}
@@ -201,7 +197,7 @@ export function AcademicResearch() {
               Two short films in which Dr. Miftah explains root canal treatment.
             </p>
             <span className={styles.teachingMeta} aria-hidden="true">
-              02 films &middot; Root canal treatment
+              Two films &middot; Root canal treatment
             </span>
           </Reveal>
           <div ref={filmsRef} className={styles.filmsWrap}>
@@ -211,7 +207,6 @@ export function AcademicResearch() {
                 return (
                   <li key={film.short} className={styles.film}>
                     <FilmCard
-                      number={String(index + 1).padStart(2, "0")}
                       poster={poster.src}
                       alt={poster.alt}
                       meta="Saving natural teeth"

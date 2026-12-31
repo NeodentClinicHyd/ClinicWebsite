@@ -167,6 +167,9 @@ const FADE_MS = 340;
 const STUCK_MS = 12000;
 
 function isPageNavigationClick(event: MouseEvent): boolean {
+  /* A handler that cancelled the click (e.g. a photo tile that opens a
+     viewer instead of following its link) means no navigation. */
+  if (event.defaultPrevented) return false;
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return false;
   }

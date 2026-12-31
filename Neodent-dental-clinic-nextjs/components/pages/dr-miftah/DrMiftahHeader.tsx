@@ -121,7 +121,7 @@ export function DrMiftahHeader() {
               style={{ objectPosition: MIFTAH_HEADER_PHOTO.focal }}
               preload
             />
-            <span className={styles.tag}>01 / Clinical practice</span>
+            <span className={styles.tag}>Clinical practice</span>
             <figcaption className={styles.caption}>
               <b>Dr. Md. Miftah Ur Rahman</b>
               <span>Neodent Dental Hospital &middot; Hyderabad</span>
